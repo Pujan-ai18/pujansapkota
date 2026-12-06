@@ -1,232 +1,414 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171916">
-<title>Pujan — still becoming</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A small corner of the internet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Caveat:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-:root{
- --bg:#1b1d1a;--panel:#222520;--panel2:#292d26;--ink:#e9e8df;--muted:#a1a497;
- --line:rgba(233,232,223,.15);--accent:#c4d68a;--accent2:#e0a982;--mono:'DM Mono',monospace;
- --sans:'DM Sans',sans-serif;--display:'Space Grotesk',sans-serif;--serif:'Playfair Display',serif;
-}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
-a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
-::selection{background:var(--accent);color:#171916}
-.wrap{width:min(1120px,calc(100% - 48px));margin:auto}
-.mono{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:11px;font:600 12px var(--display);letter-spacing:.12em;text-transform:uppercase}
-.logo-mark{width:25px;height:25px;border:1px solid var(--accent);display:grid;place-items:center;color:var(--accent);font:14px var(--serif);transform:rotate(-8deg)}
-nav{display:flex;align-items:center;gap:25px;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-nav a:hover,.text-link:hover{color:var(--accent)}
-.menu-btn{display:none;background:none;border:1px solid var(--line);padding:8px 11px}
-.hero{padding:104px 0 82px;display:grid;grid-template-columns:1.3fr .7fr;gap:50px;align-items:end}
-.kicker{display:flex;align-items:center;gap:12px}.kicker:before{content:"";width:30px;height:1px;background:var(--accent)}
-h1{font:600 clamp(70px,11vw,142px)/.82 var(--display);letter-spacing:-.095em;margin:31px 0 25px}
-h1 span{display:block;color:var(--accent);font:italic 500 .86em var(--serif);letter-spacing:-.07em;margin-left:9vw}
-.hero-sub{font-size:17px;color:var(--muted);max-width:470px;line-height:1.8}
-.hero-sub strong{color:var(--ink);font-weight:600}
-.hero-side{border-left:1px solid var(--line);padding:10px 0 8px 27px;margin-bottom:8px}
-.hero-side .note{font:italic 23px/1.35 var(--serif);color:var(--ink);margin:18px 0}
-.hero-side .small{font-size:12px;color:var(--muted);max-width:250px}
-.scroll-cue{margin-top:35px;display:flex;gap:12px;align-items:center;color:var(--muted);font:9px var(--mono);text-transform:uppercase;letter-spacing:.12em}
-.scroll-cue i{width:35px;height:1px;background:var(--accent);display:inline-block}
-.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:13px 0;background:#20231e}
-.marquee-track{display:flex;gap:28px;width:max-content;animation:slide 36s linear infinite;font:10px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
-.marquee-track span:after{content:"✳";margin-left:28px;color:var(--accent)}
-@keyframes slide{to{transform:translateX(-50%)}}
-section{padding:94px 0;border-bottom:1px solid var(--line)}
-.section-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:36px}
-h2{font:600 clamp(32px,5vw,52px)/1 var(--display);letter-spacing:-.065em;margin:0}
-.section-no{font:10px var(--mono);color:var(--muted);letter-spacing:.1em}
-.intro-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
-.pullquote{font:italic 500 clamp(27px,3vw,39px)/1.25 var(--serif);letter-spacing:-.025em;color:var(--accent);margin:0}
-.pullquote small{display:block;font:10px var(--mono);color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:22px}
-.prose{font-size:15px;color:var(--muted);line-height:1.95;max-width:650px}
-.prose p{margin:0 0 17px}.prose strong{color:var(--ink);font-weight:600}
-.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
-.principle{background:var(--bg);padding:25px;min-height:175px}
-.principle .num{font:10px var(--mono);color:var(--accent)}
-.principle h3{font:600 20px var(--display);letter-spacing:-.04em;margin:23px 0 7px}
-.principle p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
-.life-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:13px}
-.life-card{background:var(--panel);border:1px solid var(--line);padding:24px;min-height:210px;position:relative;overflow:hidden;transition:.25s}
-.life-card:hover{background:var(--panel2);transform:translateY(-4px);border-color:rgba(196,214,138,.5)}
-.life-card:nth-child(1){grid-column:span 5}.life-card:nth-child(2){grid-column:span 7}
-.life-card:nth-child(3){grid-column:span 7}.life-card:nth-child(4){grid-column:span 5}
-.life-card .glyph{position:absolute;right:20px;top:12px;font:70px var(--serif);color:rgba(196,214,138,.14)}
-.life-card .label{font:10px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.1em}
-.life-card h3{font:600 27px var(--display);letter-spacing:-.06em;margin:39px 0 8px}
-.life-card p{font-size:12px;color:var(--muted);max-width:380px;line-height:1.8;margin:0}
-.timeline{position:relative;margin-top:15px}
-.timeline:before{content:"";position:absolute;left:105px;top:10px;bottom:12px;width:1px;background:var(--line)}
-.era{display:grid;grid-template-columns:105px 1fr;gap:30px;padding:0 0 32px;position:relative}
-.era:before{content:"";position:absolute;left:101px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--bg)}
-.era-time{font:10px var(--mono);color:var(--muted);padding-top:3px;text-transform:uppercase}
-.era h3{font:600 19px var(--display);letter-spacing:-.04em;margin:0 0 6px}
-.era p{font-size:13px;color:var(--muted);line-height:1.8;margin:0;max-width:690px}
-.era-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.era-tags span{border:1px solid var(--line);border-radius:99px;padding:4px 9px;font:9px var(--mono);color:var(--muted)}
-.sound-layout{display:grid;grid-template-columns:1fr 1fr;gap:45px}
-.sound-intro{font:italic 500 29px/1.35 var(--serif);max-width:410px}
-.sound-intro em{color:var(--accent);font-style:italic}
-.artist-list{border-top:1px solid var(--line)}
-.artist{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
-.artist span:first-child{font:500 19px var(--display);letter-spacing:-.04em}
-.artist span:last-child{font:9px var(--mono);color:var(--muted);text-transform:uppercase}
-.media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.media-item{padding:21px;background:var(--panel);border:1px solid var(--line);min-height:160px}
-.media-item .type{font:9px var(--mono);color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
-.media-item h3{font:600 22px var(--display);letter-spacing:-.05em;margin:30px 0 5px}
-.media-item p{font-size:11px;color:var(--muted);margin:0;line-height:1.7}
-.closing{padding:100px 0 90px;text-align:center;border-bottom:0}
-.closing .bigline{font:italic 500 clamp(37px,7vw,78px)/1.08 var(--serif);letter-spacing:-.055em;max-width:850px;margin:25px auto}
-.closing .bigline span{color:var(--accent)}
-.closing p{color:var(--muted);font-size:12px}
-footer{border-top:1px solid var(--line);padding:23px 0 32px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.backtop{position:fixed;right:22px;bottom:20px;border:1px solid var(--line);background:var(--panel);padding:10px 13px;font:10px var(--mono);cursor:pointer;opacity:0;pointer-events:none;transition:.2s}
-.backtop.show{opacity:1;pointer-events:auto}.backtop:hover{border-color:var(--accent);color:var(--accent)}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
-@media(max-width:760px){
- .wrap{width:calc(100% - 34px)}header{height:66px}nav{display:none;position:absolute;top:65px;left:0;right:0;padding:18px;background:var(--panel);z-index:5;border-bottom:1px solid var(--line);justify-content:center;gap:18px}nav.open{display:flex}.menu-btn{display:block}
- .hero{padding:75px 0 60px;grid-template-columns:1fr;gap:28px}.hero-side{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}.hero-side .note{max-width:450px}
- section{padding:68px 0}.intro-grid,.sound-layout{grid-template-columns:1fr;gap:28px}.principles{grid-template-columns:1fr}.principle{min-height:0}.life-card:nth-child(n){grid-column:span 12;min-height:180px}.media-grid{grid-template-columns:1fr}.section-top{gap:15px}.timeline:before{left:77px}.era{grid-template-columns:77px 1fr;gap:20px}.era:before{left:73px}footer{flex-direction:column}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+:root{--bg:#181510;--ink:#f3ead2;--mute:#b5aa8e;--lime:#9bc53d;--pink:#e4572e;--cyan:#3fa796;--sun:#f2b632;--head:'Bricolage Grotesque',system-ui,sans-serif;--body:'Newsreader',Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.65 var(--body);overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.13;animation:drift 22s ease-in-out infinite alternate}
+body::before{background:var(--pink);top:-20vmax;left:-15vmax}body::after{background:var(--cyan);bottom:-25vmax;right:-15vmax;animation-delay:-11s}
+@keyframes drift{to{transform:translate(18vmax,12vmax) scale(1.2)}}
+a{color:var(--cyan)}::selection{background:var(--pink);color:#fff}:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+nav{position:sticky;top:0;z-index:30;background:rgba(24,21,16,.85);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff1a;display:flex;gap:1.2rem;padding:.8rem 1.2rem;overflow-x:auto;white-space:nowrap;font:600 14px var(--head);align-items:center}
+nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--lime)}#eg{margin-left:auto;color:var(--sun);padding-left:1rem}
+main{max-width:820px;margin:0 auto;padding:0 1.4rem 4rem}section{padding:5rem 0 1rem}
+h1,h2,h3{font-family:var(--head);margin:0}
+h1{font-size:clamp(2.6rem,9vw,5rem);line-height:1.02;letter-spacing:-.03em;margin:4rem 0 1.4rem;font-weight:800}
+.gr{background:linear-gradient(90deg,var(--lime),var(--cyan),var(--pink),var(--sun),var(--lime));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);letter-spacing:-.02em;margin-bottom:.6rem;font-weight:800}
+p{margin:0 0 1.1rem}.mute{color:var(--mute)}.mono{font:600 13px var(--head)}
+#rt{display:inline-block;color:var(--lime);font-family:var(--head);font-weight:700}
+.rv{opacity:0;transform:translateY(24px) scale(.98);transition:opacity .6s,transform .6s cubic-bezier(.2,.9,.3,1.2)}.rv.in{opacity:1;transform:none}
+.mq{overflow:hidden;margin:2rem -1.4rem;border-block:1px solid #ffffff1a;background:#ffffff08;transform:rotate(-1.2deg)}
+.mq div{display:flex;width:max-content;animation:mq 28s linear infinite;font:700 1.1rem var(--head);padding:.6rem 0;color:var(--sun)}.mq span{padding:0 1.2rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+.belief{border-left:4px solid var(--c,var(--lime));padding:.3rem 0 .3rem 1.1rem;margin:0 0 1.6rem}.belief h3{font-size:1.3rem;color:var(--c)}.belief p{margin:.2rem 0 0;color:#e4dabf}
+.aside{margin-top:2rem;padding:1.1rem 1.3rem;background:linear-gradient(135deg,#e4572e1f,#3fa7961f);border:1px dashed var(--pink);border-radius:16px;cursor:pointer;user-select:none;transition:transform .2s}.aside:hover{transform:rotate(-.6deg) scale(1.01)}.aside b{color:var(--pink)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:1.2rem}
+.qc{padding:1.2rem;border-radius:16px;background:#ffffff0a;border:2px solid var(--c);transition:transform .25s,box-shadow .25s}.qc:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 10px 30px -8px var(--c)}.qc h3{color:var(--c);font-size:1.15rem}.qc p{margin:.4rem 0 0;font-size:.95rem;color:#e4dabf;line-height:1.5}
+button{font:inherit;cursor:pointer}
+.btn{background:linear-gradient(135deg,var(--pink),var(--sun));border:0;color:#190b25;padding:.65rem 1.3rem;border-radius:999px;font:700 15px var(--head);transition:transform .15s,filter .2s}.btn:hover{transform:scale(1.07) rotate(-1deg);filter:brightness(1.1)}.btn:active{transform:scale(.95)}
+.btn.o{background:none;border:2px solid var(--cyan);color:var(--cyan)}
+.box{border-radius:20px;padding:1.5rem;margin-top:1.2rem;background:#ffffff0a;border:2px solid #ffffff22}
+.ar{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:1.2rem}.ar .box{margin:0;text-align:center}.ar h3{font-size:1.1rem;margin-bottom:.6rem}
+.blk{width:112px;height:112px;margin:.6rem auto;border:0;position:relative;background:linear-gradient(#5fb93a 0 22%,transparent 22%),repeating-conic-gradient(#8a8a8a 0 25%,#777 0 50%) 0 0/28px 28px;image-rendering:pixelated;border-radius:4px;box-shadow:inset 0 0 0 4px #0003;transition:transform .08s}
+.blk:active{transform:scale(.92) rotate(2deg)}.blk i{position:absolute;inset:0;background:repeating-linear-gradient(45deg,#000 0 2px,transparent 2px 14px);opacity:0}
+.drop{width:96px;height:112px;margin:.6rem auto;border:0;background:radial-gradient(circle at 35% 30%,#fff9,transparent 25%),linear-gradient(#d94f9a,#8a2a78);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;box-shadow:0 0 28px #e4572e88;transition:transform .08s}.drop:active{transform:scale(.88)}
+.big{font:800 2.6rem/1.1 var(--head);font-variant-numeric:tabular-nums}.sm{font-size:.9rem;color:var(--mute);min-height:2.7em;line-height:1.35}
+#sc2{font:600 14px ui-monospace,monospace;color:var(--cyan);word-break:break-word;min-height:2.6em}
+.dept{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin:1.5rem 0}
+.stat{--c:var(--lime);padding:1.1rem;min-height:150px;display:flex;flex-direction:column;border-radius:16px;background:#ffffff0a;border:2px solid color-mix(in srgb,var(--c) 45%,transparent);animation:pop .55s cubic-bezier(.2,1.4,.4,1) backwards;transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 10px 28px -10px var(--c)}
+.stat:nth-child(6n+2){--c:var(--pink)}.stat:nth-child(6n+3){--c:var(--cyan)}.stat:nth-child(6n+4){--c:var(--sun)}.stat:nth-child(6n+5){--c:#c98bb9}.stat:nth-child(6n+6){--c:#d9822b}
+@keyframes pop{from{opacity:0;transform:scale(.7) rotate(-6deg)}}
+.stat .k{font:600 14px var(--head);color:var(--mute)}.stat .v{font:800 2rem/1.15 var(--head);color:var(--c);margin:.4rem 0;font-variant-numeric:tabular-nums;word-break:break-word}.stat .n{font-size:.85rem;color:var(--mute);line-height:1.4;margin-top:auto}
+.bar{height:8px;border-radius:9px;background:#ffffff1a;margin:.6rem 0 1.2rem;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--cyan));width:0;transition:width .5s;border-radius:9px}
+.row{display:flex;gap:.6rem;flex-wrap:wrap}
+.in-t{flex:1;min-width:0;background:#181510;border:2px solid #ffffff33;color:var(--ink);padding:.65rem 1rem;border-radius:12px;font-size:1rem}.in-t:focus{border-color:var(--cyan);outline:none}
+.fb{margin-top:1rem;min-height:1.6rem}.ok{color:var(--lime);font-weight:600}.no{color:var(--pink);font-weight:600}
+.rev{padding:.6rem 0;border-top:1px solid #ffffff1a;font-size:.95rem;line-height:1.5}
+.res{font:800 clamp(1.8rem,6vw,2.6rem)/1.1 var(--head)}
+.wr{display:grid;grid-template-columns:repeat(5,46px);gap:6px;margin:1rem 0;justify-content:center}
+.wr span{height:46px;border:2px solid #ffffff33;border-radius:8px;display:grid;place-items:center;font:800 22px var(--head);text-transform:uppercase}
+.wr .c{background:var(--lime);border-color:var(--lime);color:#111;animation:flip .5s}.wr .p{background:var(--sun);border-color:var(--sun);color:#111;animation:flip .5s}.wr .a{background:#352f25;animation:flip .5s}
+@keyframes flip{from{transform:rotateX(90deg)}}
+#ax{position:fixed;right:.5rem;top:72px;bottom:24px;width:36px;z-index:10;pointer-events:none;font:700 11px var(--head);color:var(--mute)}
+#ax::before{content:"";position:absolute;right:0;top:0;bottom:0;width:2px;background:linear-gradient(var(--cyan),var(--pink),#333)}
+#ax i{position:absolute;right:0;width:9px;height:2px;background:var(--mute)}
+#yv{position:absolute;right:6px;transform:translateY(-50%);white-space:nowrap;color:#111;background:var(--lime);padding:1px 6px;border-radius:6px}
+@media(max-width:820px){#ax i,#ax .t{display:none}main{padding-right:3rem}}
+#pl{position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:.7rem;padding:.5rem .9rem .5rem .5rem;background:rgba(34,29,22,.92);backdrop-filter:blur(10px);border:2px solid #ffffff2a;border-radius:999px;box-shadow:0 8px 30px #000a}
+.cd{--d1:#f5a623;--d2:#3b82f6;width:54px;height:54px;border-radius:50%;flex:none;position:relative;border:0;background:conic-gradient(var(--d1),var(--d2),#fff6,var(--d1),var(--d2),#fff6,var(--d1));animation:spin 3s linear infinite;animation-play-state:paused;transition:background .4s}
+.cd.on{animation-play-state:running}.cd::after{content:"";position:absolute;inset:19px;border-radius:50%;background:#241f17}
+@keyframes spin{to{transform:rotate(360deg)}}
+#pl .t{font:700 14px var(--head);line-height:1.2;min-width:5.5rem}#pl .t small{display:block;color:var(--mute);font-weight:500;font-size:11px}
+.pb{background:none;border:0;color:var(--ink);font-size:18px;padding:.2rem .35rem;border-radius:8px}.pb:hover{color:var(--lime)}
+.eq{display:flex;gap:2px;align-items:flex-end;height:18px}.eq i{width:3px;background:var(--lime);height:30%;animation:eq .7s ease-in-out infinite alternate;animation-play-state:paused}.eq.on i{animation-play-state:running}.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.5s}.eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{to{height:100%}}
+@media(max-width:480px){#pl .t small,.eq{display:none}#pl .t{min-width:0;max-width:5.5rem}}
+#bed{margin-top:6rem;padding:4rem 1rem 8rem;text-align:center;background:#1a1a1a;background-image:radial-gradient(#0007 2px,transparent 3px),radial-gradient(#fff1 1px,transparent 2px);background-size:22px 22px,13px 13px;color:#9a9a9a;border-top:5px solid #000}
+#bed b{display:block;font:800 1.5rem var(--head);color:#ddd;margin-bottom:.5rem}
+#toast{position:fixed;left:50%;top:64px;transform:translate(-50%,-20px) scale(.9);background:var(--lime);color:#111;font:700 15px var(--head);padding:.7rem 1.2rem;border-radius:999px;opacity:0;transition:.3s cubic-bezier(.2,1.4,.4,1);z-index:60;max-width:90vw;text-align:center;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+body{background-image:repeating-linear-gradient(0deg,#ffffff07 0 1px,transparent 1px 30px),repeating-linear-gradient(90deg,#ffffff07 0 1px,transparent 1px 30px)}
+h2{text-decoration:underline wavy var(--sun) 2px;text-underline-offset:8px}
+.box,.qc,.stat,.aside{position:relative;border-style:dashed!important;border-radius:6px!important;background:#2a251c!important;box-shadow:3px 4px 0 #0007}
+.box::before,.qc::before,.stat::before{content:"";position:absolute;top:-11px;left:50%;width:70px;height:22px;background:#f2b632aa;transform:translateX(-50%) rotate(-3deg);pointer-events:none}
+.stat:nth-child(even)::before,.qc:nth-child(even)::before{transform:translateX(-50%) rotate(3deg);background:#3fa796aa}
+.stat:nth-child(odd){transform:rotate(-.6deg)}.stat:nth-child(even){transform:rotate(.7deg)}
+.btn{border-radius:6px;box-shadow:3px 3px 0 #000a;color:#1c1409}.btn:active{box-shadow:0 0 0 #000;transform:translate(3px,3px)}
+.sm,.mono,.stat .n,.rev{font-family:var(--hand)}.sm,.stat .n{font-size:1.15rem}
+:root{--hand:'Caveat',cursive}
+.sx{opacity:.18;cursor:pointer;padding:0 4px}.sx:hover{opacity:1;color:var(--sun)}
+.cg{display:grid;grid-template-columns:repeat(3,58px);gap:6px;justify-content:center;margin:.6rem 0}.cg button{height:58px;border:2px dashed #ffffff33;background:#1c1810;border-radius:6px;color:#111;font:700 13px/1 monospace;white-space:pre}.cg .on{background:#5fa33a;border-style:solid;border-color:#2c4d16}
+#pk{display:flex;gap:.5rem;justify-content:center}
+.note{position:fixed;right:52px;bottom:84px;z-index:55;max-width:230px;background:#f2e27a;color:#2b2205;padding:1rem 1.1rem;font:700 1.25rem/1.2 var(--hand);transform:rotate(-3deg);box-shadow:4px 6px 0 #0008;animation:pop .4s}
+.note button{position:absolute;top:2px;right:6px;background:none;border:0;font-size:20px;color:#2b2205}
+.ck{left:50%;right:auto;transform:translateX(-50%) rotate(1deg);bottom:90px;background:#e8dcc0;max-width:min(92vw,340px)}.ck .row{margin-top:.6rem}.ck .btn{font-size:14px}
+.tr{font-size:3.4rem;line-height:1}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <a class="logo" href="#top"><span class="logo-mark">P</span><span>Pujan / Personal archive</span></a>
-  <nav id="nav">
-    <a href="#about">About</a><a href="#ideas">Outlook</a><a href="#chapters">Chapters</a><a href="#culture">Culture</a>
-  </nav>
-  <button class="menu-btn" id="menuBtn" aria-label="Open menu">MENU +</button>
-</header>
+<nav><a href="#top">home</a><a href="#beliefs">how I think</a><a href="#quests">side quests</a><a href="#arcade">arcade</a><a href="#lab">the lab</a><a href="#quiz">trivia zone</a><a href="#craft">craftle</a><span id="eg" title="Hidden easter eggs found">eggs 0/0</span></nav>
+<div id="ax" aria-hidden="true"><span id="yv">Y: 320</span></div>
 
 <main id="top">
-  <div class="hero">
-    <div>
-      <div class="mono kicker">A work in progress · Kathmandu / Internet</div>
-      <h1>PUJAN<span>in progress.</span></h1>
-      <p class="hero-sub">Curious by default. A little philosophical by accident. Just trying things, collecting stories, and seeing where life goes. <strong>Glad you're here.</strong></p>
-      <div class="scroll-cue"><i></i> Keep scrolling. There's no test.</div>
-    </div>
-    <aside class="hero-side">
-      <div class="mono">A small introduction</div>
-      <p class="note">“I want to experience things, understand a little more, and not take the whole thing too seriously.”</p>
-      <p class="small">Student for now. Curious about pretty much everything. Currently somewhere between figuring it out and having a good time doing it.</p>
-    </aside>
-  </div>
+<h1 class="rv"><span class="gr">Hi. Welcome to my corner of the internet.</span></h1>
+<p class="rv">I'm 17, from Sandhikharka in Arghakhanchi, Nepal. Right now I'm the kind of person who <span id="rt">solves cubes</span>. No pitch here<span class="sx" data-e="pitch">.</span> It's a place to put down how I think, and to mess around a bit<span class="sx" data-e="gus">.</span></p>
+<p class="rv mute">Look closely. Eggs are hidden everywhere, and typing the right words on this page does things. The counter in the top right keeps score.</p>
+<div class="mq" aria-hidden="true"><div><span>maths</span><span>speedcubing</span><span>Town Hall 19</span><span>Oasis</span><span>1,000+ Minecraft days</span><span>Stand by Me</span><span>be awesome</span><span>UMP over everything</span><span>maths</span><span>speedcubing</span><span>Town Hall 19</span><span>Oasis</span><span>1,000+ Minecraft days</span><span>Stand by Me</span><span>be awesome</span><span>UMP over everything</span></div></div>
 
-  <div class="marquee"><div class="marquee-track">
-    <span>Stay curious</span><span>Make memories</span><span>One more solve</span><span>No hard feelings</span><span>Take the side quest</span><span>Stay curious</span><span>Make memories</span><span>One more solve</span><span>No hard feelings</span><span>Take the side quest</span>
-  </div></div>
+<section id="beliefs">
+<h2 class="rv">How I think</h2>
+<div class="belief rv" style="--c:var(--lime)"><h3>Perspective and empathy</h3><p>We should be careful about judging people for lives and circumstances we haven't lived. Most of the time we're missing half the story.</p></div>
+<div class="belief rv" style="--c:var(--cyan)"><h3>Impermanence and growing up</h3><p>People, relationships and whole phases of life change. I find it interesting to grow up, lose people, move forward, and look back at earlier versions of myself.</p></div>
+<div class="belief rv" style="--c:var(--pink)"><h3>Curiosity and exploration</h3><p>I like trying new things and following random interests just because they're interesting. Not everything needs a reason.</p></div>
+<div class="aside rv" id="barney" role="button" tabindex="0">Side note: Barney Stinson's answer to sadness was to stop being sad and be <b>awesome</b> instead. I think about it more than I'd admit. <span class="mute">(click me)</span></div>
+</section>
 
-  <section id="about" class="reveal">
-    <div class="section-top"><h2>So, who am I?</h2><span class="section-no">01 / THE SHORT VERSION</span></div>
-    <div class="intro-grid">
-      <blockquote class="pullquote">“Who are we to hate or judge someone for a life they never chose?”<small>A thought I keep close</small></blockquote>
-      <div class="prose">
-        <p>I'm Pujan. I'm in high school, and this phase of life is a mix of studying, trying new stuff, getting better at things, and occasionally wondering how time moves so fast.</p>
-        <p>I'm drawn to <strong>ideas, patterns, stories and people</strong>. I like understanding how things work, but I also like the parts of life that don't come with an explanation. One minute I might be thinking about philosophy; the next, I'm chasing a better cube solve or getting lost in a game.</p>
-        <p>I don't have a perfectly mapped-out identity or a five-year plan carved in stone. I'd rather stay open, make things, meet different versions of life, and build a future that feels like mine.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="ideas" class="reveal">
-    <div class="section-top"><h2>How I see things</h2><span class="section-no">02 / A LOOSE PHILOSOPHY</span></div>
-    <div class="prose"><p>Not a rulebook. Just a few ideas I find myself coming back to.</p></div>
-    <div class="principles">
-      <article class="principle"><div class="num">01 — PERSPECTIVE</div><h3>Be slower to judge.</h3><p>Everyone is living a life shaped by circumstances we might never fully understand. A little empathy costs very little.</p></article>
-      <article class="principle"><div class="num">02 — IMPERMANENCE</div><h3>People and phases change.</h3><p>Growing up means learning that not everything stays. Some things still matter, even after they become memories.</p></article>
-      <article class="principle"><div class="num">03 — CURIOSITY</div><h3>Try the side quest.</h3><p>Life gets bigger when you explore beyond the obvious route. Learn something weird. Make something. Say yes sometimes.</p></article>
-    </div>
-    <div style="margin-top:28px;padding:25px 28px;background:var(--accent);color:#1b1d1a;display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap">
-      <div><div class="mono" style="color:#454b36">THE OFFICIAL MOOD</div><div style="font:italic 500 clamp(24px,4vw,38px) var(--serif);margin-top:7px">“When I get sad, I stop being sad and be awesome instead.”</div></div>
-      <div style="font:10px var(--mono);text-transform:uppercase">— Barney Stinson<br>HIMYM energy, honestly</div>
-    </div>
-  </section>
-
-  <section id="chapters" class="reveal">
-    <div class="section-top"><h2>Life, in side quests</h2><span class="section-no">03 / THE NOSTALGIA FILE</span></div>
-    <div class="prose"><p>Some interests are more than interests. They're little time capsules. Different games, screens, songs and routines have quietly become part of growing up.</p></div>
-    <div class="life-grid" style="margin-top:30px">
-      <article class="life-card"><span class="label">The blocky universe</span><span class="glyph">▧</span><h3>Minecraft</h3><p>Building worlds, wandering around, making up your own goals. A reminder that sometimes the best thing is having a place that's yours.</p></article>
-      <article class="life-card"><span class="label">The long-running war</span><span class="glyph">⚔</span><h3>Clash of Clans</h3><p>Upgrades, strategies, clan life and wars. The kind of game that turns into a whole era, not just an app on a phone.</p></article>
-      <article class="life-card"><span class="label">One more attempt</span><span class="glyph">✳</span><h3>Speedcubing</h3><p>A scrambled cube, a familiar set of moves, and the tiny thrill of a new personal best. Proof that progress can hide inside repetition.</p></article>
-      <article class="life-card"><span class="label">The early internet</span><span class="glyph">↗</span><h3>YouTube, UBG & beyond</h3><p>Random videos, browser games, rabbit holes and the internet's endless “what's this?” energy. A big part of the digital growing-up years.</p></article>
-    </div>
-    <div class="timeline" style="margin-top:52px">
-      <div class="era"><div class="era-time">Back then</div><div><h3>Little worlds, big afternoons</h3><p>Minecraft, browser games, YouTube, cricket and games that made ordinary days feel like events. The details blur a little; the feeling sticks around.</p><div class="era-tags"><span>Minecraft</span><span>UBG</span><span>Cricket</span><span>YouTube</span></div></div></div>
-      <div class="era"><div class="era-time">Growing up</div><div><h3>Stories start meaning more</h3><p>TV shows, music, friendships, changes, and the slow realisation that people and phases don't always stay the same. Some endings arrive quietly; some memories become more valuable with time.</p><div class="era-tags"><span>HIMYM</span><span>Dark</span><span>Music</span><span>Memories</span></div></div></div>
-      <div class="era"><div class="era-time">Right now</div><div><h3>Still collecting firsts</h3><p>High school, speedcubing, new interests, thinking about what's next, and trying things just to see what happens. No final form unlocked yet.</p><div class="era-tags"><span>Learning</span><span>Exploring</span><span>Next chapter</span></div></div></div>
-    </div>
-  </section>
-
-  <section id="culture" class="reveal">
-    <div class="section-top"><h2>Things that stay on repeat</h2><span class="section-no">04 / CULTURE & COMFORTS</span></div>
-    <div class="sound-layout">
-      <div>
-        <div class="mono">The soundtrack</div>
-        <p class="sound-intro">Some songs don't just sound good. They become attached to <em>specific versions of you.</em></p>
-        <p class="prose" style="font-size:12px">A very incomplete list of artists that have found a permanent place in the rotation.</p>
-      </div>
-      <div class="artist-list">
-        <div class="artist"><span>Radiohead</span><span>For the atmosphere</span></div>
-        <div class="artist"><span>Frank Ocean</span><span>For the feeling</span></div>
-        <div class="artist"><span>Oasis</span><span>For the singalongs</span></div>
-        <div class="artist"><span>Green Day</span><span>For the memories</span></div>
-        <div class="artist"><span>Pink Floyd</span><span>For the long thoughts</span></div>
-      </div>
-    </div>
-    <div style="height:1px;background:var(--line);margin:55px 0 35px"></div>
-    <div class="mono" style="margin-bottom:18px">The stories I keep around</div>
-    <div class="media-grid">
-      <article class="media-item"><div class="type">Film</div><h3>Stand by Me</h3><p>Friendship, childhood, and the strange ache of looking back.</p></article>
-      <article class="media-item"><div class="type">Series</div><h3>How I Met Your Mother</h3><p>Laughs, running jokes, life lessons, and the people who make a time in your life what it is.</p></article>
-      <article class="media-item"><div class="type">Series</div><h3>Dark</h3><p>Mystery, time, connections and the joy of having your brain tied in knots.</p></article>
-      <article class="media-item"><div class="type">Reading</div><h3>Franz Kafka</h3><p>Strange corners of the human experience, alienation and questions that linger.</p></article>
-      <article class="media-item"><div class="type">Novel</div><h3>Crime and Punishment</h3><p>Psychology, morality, guilt and the complicated machinery of being human.</p></article>
-      <article class="media-item"><div class="type">Always in rotation</div><h3>Cricket & games</h3><p>Different kinds of competition, shared moments, and the fun of getting invested.</p></article>
-    </div>
-  </section>
-
-  <section class="reveal" style="border-bottom:0;padding-bottom:20px">
-    <div class="section-top"><h2>What's next?</h2><span class="section-no">05 / THE UNWRITTEN PART</span></div>
-    <div class="intro-grid">
-      <p class="pullquote">Become independent. Make something meaningful. Keep a little room for the unexpected.</p>
-      <div class="prose">
-        <p>I don't need my future to look impressive from the outside. I want it to feel like something I chose: creative, meaningful, and full of room to grow.</p>
-        <p>There will probably be detours, plot twists, questionable decisions and a few more hobbies. That's fine. The point is to keep moving, stay curious, and enjoy the chapters while they're happening.</p>
-      </div>
-    </div>
-  </section>
-
-  <div class="closing reveal">
-    <div class="mono">End of page. Not the story.</div>
-    <div class="bigline">Take it easy.<br><span>Make it count.</span></div>
-    <p>Thanks for spending a little time in my corner of the internet.</p>
-  </div>
-</main>
-<footer><span>PUJAN — PERSONAL ARCHIVE</span><span>Made with curiosity, not a content strategy.</span><span>© <span id="year"></span></span></footer>
+<section id="quests">
+<h2 class="rv">Side quests</h2>
+<div class="qs rv">
+<div class="qc" style="--c:var(--lime)"><h3>Minecraft</h3><p>A world I've spent more days in than I can sensibly explain.</p></div>
+<div class="qc" style="--c:var(--pink)"><h3>Clash of Clans</h3><p>Years of it. The builders never sleep.</p></div>
+<div class="qc" style="--c:var(--cyan)"><h3>Speedcubing</h3><p>The current obsession. A better time, one scramble at a time.</p></div>
+<div class="qc" style="--c:var(--sun)"><h3>YouTube and content</h3><p>Watching it, thinking about it, working out what I'd make.</p></div>
 </div>
-<button class="backtop" id="backtop">↑ TOP</button>
+</section>
+
+<section id="arcade">
+<h2 class="rv">The arcade</h2>
+<p class="mute rv">Five tiny things to poke at<span class="sx" data-e="walk">.</span></p>
+<div class="ar rv">
+<div class="box"><h3>Mine a block</h3><button class="blk" id="blk" aria-label="Mine the block"><i id="crk"></i></button><div id="sc2">inventory empty</div></div>
+<div class="box"><h3>Collect elixir</h3><button class="drop" id="drp" aria-label="Collect elixir"></button><div class="big" id="elx">0</div><div class="sm" id="elt">Tap the drop.</div><button class="btn o" id="bld">Hire builder (25)</button></div>
+<div class="box"><h3>Whack the creeper</h3><div class="cg" id="cg"></div><div class="sm" id="cs">20 seconds. Hit the green ones.</div><button class="btn" id="cgo">Start</button></div>
+<div class="box"><h3>The psychic</h3><div class="big" style="font-size:1.6rem;min-height:3.6rem" id="ans">Ask anything.</div><button class="btn" id="ask">Ask the psychic</button></div>
+<div class="box"><h3>Cube timer</h3><div class="sm" id="scr" style="font-family:ui-monospace,monospace;color:var(--cyan)"></div><div class="big" id="tm">0.00</div><div class="sm" id="tb">Tap start, or press space.</div><div class="row" style="justify-content:center"><button class="btn" id="tgo">Start</button><button class="btn o" id="tsc">New scramble</button></div></div>
+</div>
+</section>
+
+<section id="lab">
+<div class="dept rv"><div><h2>The Lab</h2><p class="mute" style="margin:0">The Completely Unnecessary Statistics Department<span class="sx" data-e="lockup">.</span></p></div><button class="btn" id="shuf">Shuffle statistics</button></div>
+<div class="grid" id="sg"></div>
+</section>
+
+<section id="quiz">
+<h2 class="rv">Trivia zone</h2>
+<p class="mute rv">Eight random questions, ten points each. Type and press Enter. Typos and nicknames are fine, but answers stay secret. Your score gets you a Clash troop.</p>
+<div class="box rv" id="qb"></div>
+</section>
+
+<section id="craft">
+<h2 class="rv">Craftle</h2>
+<p class="mute rv">A tiny Wordle with a Minecraft world's vocabulary. Five letters, six tries.</p>
+<div class="box rv">
+<div class="wr" id="wr"></div>
+<div class="row"><input class="in-t" id="wi" maxlength="5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your five letter guess" placeholder="five letters"><button class="btn" id="wg">Guess</button></div>
+<div class="fb" id="wf"></div>
+</div>
+</section>
+</main>
+
+<footer id="bed"><b>You have hit bedrock.</b>No further digging.<br><span class="mono" style="opacity:.6">Y: -64. Made by Pujan<span class="sx" data-e="eleven">.</span></span></footer>
+<div id="pl"><button class="cd" id="cd" aria-label="Play or pause"></button><div class="t"><span id="cdn">Oasis</span><small id="cds">paused</small></div><div class="eq" id="eq"><i></i><i></i><i></i><i></i></div><button class="pb" id="pp" aria-label="Play or pause">&#9654;</button><button class="pb" id="nx" aria-label="Next disc">&#9197;</button></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const nav=document.getElementById('nav');
-document.getElementById('menuBtn').addEventListener('click',()=>nav.classList.toggle('open'));
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
-document.getElementById('year').textContent=new Date().getFullYear();
-const topBtn=document.getElementById('backtop');
-window.addEventListener('scroll',()=>topBtn.classList.toggle('show',window.scrollY>500));
-topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+/* ============ EDIT ME: personal data ============ */
+const ME = {
+  dob: {y:2008, m:12, d:17},                 // month is 1-12
+  breathsPerMinute: 16,
+  puzzles: {baseline:1400, baselineDate:'2026-12-06', perDay:2}, // Wordle + Quordle
+  cubePB: '23.86',
+  questionsPerRound: 8                        // asked per attempt, drawn from QUIZ below
+};
+
+/* ============ EDIT ME: trivia zone ============ */
+const QUIZ = [
+ {q:"Where'd I grow up?", aliases:['Sandhikharka','Arghakhanchi','Arghakhan','Sandhikharka Arghakhanchi','Sandhikhark','Sandikharka']},
+ {q:'One game from my childhood?', aliases:['Minecraft','Mincraft','MC','PUBG','PUBGM','PUBG Mobile','Clash','Clash of Clan','Clash of Clans','COC','Mobile Legends','Mobile Legend','Mobile Legends Bang Bang','MLBB','ML']},
+ {q:"What am I into these days?", aliases:['Speedcubing','Speed cubing','Speedcube','Cubing','Rubiks Cube','Rubik Cube','Rubix Cube','Cube','Solving cubes']},
+ {q:'Fav band?', aliases:['Oasis']},
+ {q:'Best Halloween episode, which show?', aliases:['How I Met Your Mother','How I Met Your Mom','How I Met Ur Mother','HIMYM','Slutty Pumpkin']},
+ {q:'A movie that grew on me after watching?', aliases:['Stand by Me','Standbyme','Stand by Me 1986']},
+ {q:'Fav school subject?', aliases:['Maths','Math','Mathematics','Mth']},
+ {q:'Something I strongly value in life?', aliases:['Be happy on your own','Being happy on your own','Being happy alone','Happiness on your own','Independent happiness','Finding happiness independently','Being content on your own'],
+  test:a=>/\b(happy|happier|happiness|content|contentment|contented|peace|fulfilled)\b|\bhapp/.test(a)&&/\b(alone|own|independent|independently|independence|myself|yourself|oneself|solo)\b/.test(a)},
+ {q:'Fav cricketer?', aliases:['Virat Kohli','Kohli','Virat','King Kohli','VK','Virat Kholi']},
+ {q:'Fav Minecraft YouTuber?', aliases:['SB737','SB 737','ACookieGod','A Cookie God','Cookie God','CookieGod']},
+ {q:'Fav gun in PUBG?', aliases:['UMP','UMP45','UMP 45','UMP9','M416','M 416']},
+ {q:'Fav series?', aliases:['Dark','Drak','Dakr','Darkk','Dark Netflix','Dark series','HIMYM','How I Met Your Mother','How I Met Your Mom']},
+ {q:'Fav song?', aliases:['Let Down','Letdown','White Ferrari','When Its Time','When It\u2019s Time']},
+ {q:'Which Town Hall am I at in Clash?', aliases:['19','TH19','TH 19','Town Hall 19','Townhall 19']},
+ {q:'My 3x3 PB, in seconds?', aliases:['23.86','23.86 seconds','23.86s']}
+];
+const TROOPS=[['\u{1F47A}','Goblin','Random Internet Stranger'],['\u{1F3F9}','Archer','Casual Observer'],['\u{1F9D9}','Wizard','Getting Familiar'],['\u{1F417}','Hog Rider','Almost a Historian'],['\u{1F5FF}','Golem','Certified Historian'],['\u{1F916}','P.E.K.K.A','Knows Too Much. Suspicious.']];
+const troopFor=n=>TROOPS[n<=1?0:n<=3?1:n<=5?2:n===6?3:n===7?4:5];
+
+/* ============ answer checking (pure logic) ============ */
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['\u2019`]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+function lev(a,b){const m=a.length,n=b.length;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function check(q,raw){
+  const a=norm(raw);if(!a)return false;const c=a.replace(/ /g,'');
+  const al=q.aliases.map(norm);
+  for(const x of al){const xc=x.replace(/ /g,'');
+    if(a===x||c===xc||(' '+a+' ').includes(' '+x+' '))return true}
+  if(q.test&&q.test(a))return true;
+  for(const x of al){const xc=x.replace(/ /g,'');if(xc.length<5)continue;     // no fuzzy for short aliases
+    const max=xc.length>=9?2:1;
+    if(Math.abs(c.length-xc.length)<=max&&lev(c,xc)<=max)return true;
+    for(const t of a.split(' '))if(t.length>=5&&lev(t,xc)<=max&&xc.indexOf(' ')<0)return true}
+  return false}
+
+/* ============ date helpers (pure logic) ============ */
+const dayMs=864e5, utcDay=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate());
+const birthUTC=()=>Date.UTC(ME.dob.y,ME.dob.m-1,ME.dob.d);
+function ageInfo(now){
+  let age=now.getFullYear()-ME.dob.y;
+  if(now.getMonth()+1<ME.dob.m||(now.getMonth()+1===ME.dob.m&&now.getDate()<ME.dob.d))age--;
+  const next=Date.UTC(ME.dob.y+age+1,ME.dob.m-1,ME.dob.d);
+  return {age,target:age+1,daysTo:Math.round((next-utcDay(now))/dayMs),daysAlive:Math.round((utcDay(now)-birthUTC())/dayMs)}}
+const fmt=n=>Math.floor(n).toLocaleString('en-US');
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rnd=n=>Math.floor(Math.random()*n);
+function burst(x,y,n=20,cols=['#b6ff3c','#ff4fa3','#36e2ff','#ffc933']){
+  if(RM)return;
+  for(let i=0;i<n;i++){const e=document.createElement('i'),a=Math.random()*6.283,d=40+Math.random()*90;
+    e.style.cssText=`position:fixed;left:${x}px;top:${y}px;width:8px;height:8px;border-radius:2px;background:${cols[rnd(cols.length)]};pointer-events:none;z-index:70`;
+    document.body.appendChild(e);
+    e.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+40}px) rotate(${rnd(540)}deg)`,opacity:0}],{duration:700+rnd(400),easing:'ease-out'}).onfinish=()=>e.remove()}}
+const mid=()=>[innerWidth/2,innerHeight/2];
+const shake=()=>RM||document.body.animate([{transform:'translate(0)'},{transform:'translate(-12px,6px)'},{transform:'translate(10px,-8px)'},{transform:'translate(-8px,-4px)'},{transform:'translate(0)'}],{duration:500});
+addEventListener('click',e=>burst(e.clientX,e.clientY,6));
+
+/* ============ stats ============ */
+let rot=6700000+rnd(90000);
+const val=x=>typeof x==='function'?x():x;
+const STATS=[
+ {id:'days',label:'Days alive',val:()=>fmt(ageInfo(new Date()).daysAlive),note:'Still undefeated.'},
+ {id:'age',label:'Years on this planet',val:()=>ageInfo(new Date()).age,note:'Updates itself on the birthday.'},
+ {id:'bday',label:()=>'Days until '+ageInfo(new Date()).target,val:()=>fmt(ageInfo(new Date()).daysTo),note:'Cake loading.'},
+ {id:'movies',label:'Movies watched',val:()=>'~40',note:'Give or take a few.'},
+ {id:'mc',label:'Minecraft days survived',val:()=>'1,000+',note:'On my main world alone. Thousands more across other worlds and servers.'},
+ {id:'coc',label:'Clash of Clans',val:()=>'~8–9 yrs',note:'Town Hall 19. The builders are busy.'},
+ {id:'cube',label:'3×3 personal best',val:()=>ME.cubePB+' s',note:'Seconds. The next one is faster.'},
+ {id:'npc',label:'NPC moments',val:()=>'Too many to count',note:'Peer review pending.'},
+ {id:'breath',label:'Breaths taken',val:()=>fmt((Date.now()-birthUTC())*ME.breathsPerMinute/60000),live:1,note:'At about 16 a minute. Going up as you read this.'},
+ {id:'puz',label:'Wordle + Quordle puzzles',val:()=>{const P=ME.puzzles,d=Math.max(0,Math.round((utcDay(new Date())-Date.parse(P.baselineDate+'T00:00:00Z'))/dayMs));return '~'+fmt(P.baseline+P.perDay*d)},note:'Two a day, every day.'},
+ {id:'rot',label:'Brainrot consumed',val:()=>fmt(rot)+' sigma-units',live:1,note:'Ball knowledge included. Never goes down.'}
+];
+let shown=[];
+function pick(){let ids,t=0;do{ids=STATS.map(s=>s.id).sort(()=>Math.random()-.5).slice(0,6);t++}while([...ids].sort().join()===[...shown].sort().join()&&t<20);shown=ids}
+function renderStats(){$('sg').innerHTML=shown.map((id,i)=>{const s=STATS.find(x=>x.id===id);return `<div class="stat" data-id="${id}" style="animation-delay:${i*70}ms"><div class="k">${val(s.label)}</div><div class="v">${val(s.val)}</div><div class="n">${s.note}</div></div>`}).join('')}
+$('shuf').onclick=e=>{pick();renderStats();burst(e.clientX,e.clientY,14)};
+pick();renderStats();
+setInterval(()=>{rot+=rnd(60)+7;document.querySelectorAll('.stat').forEach(el=>{const s=STATS.find(x=>x.id===el.dataset.id);if(s.live)el.querySelector('.v').textContent=val(s.val)})},700);
+
+/* ============ quiz ============ */
+const qb=$('qb');let deck,qi,score,log,phase;
+function start(){deck=[...QUIZ].sort(()=>Math.random()-.5).slice(0,Math.min(ME.questionsPerRound,QUIZ.length));qi=0;score=0;log=[];ask()}
+function ask(){
+  phase='answer';const q=deck[qi];
+  qb.innerHTML=`<div class="mono mute">Question ${qi+1} of ${deck.length}. Score: <b id="sc" style="color:var(--lime)">${score}</b> / ${deck.length*10}</div><div class="bar"><i style="width:${qi/deck.length*100}%"></i></div>
+  <p style="font-size:1.3rem">${q.q}</p><div class="row"><input class="in-t" id="qa" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" placeholder="type your answer"><button class="btn" id="qs" type="button">Submit</button></div><div class="fb" id="fb" aria-live="polite"></div>`;
+  $('qs').onclick=act;$('qa').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();act()}};$('qa').focus({preventScroll:true})}
+function act(){
+  if(phase==='next'){qi++;qi<deck.length?ask():end();return}
+  const q=deck[qi],inp=$('qa'),v=inp.value.trim();
+  if(!v){$('fb').textContent='Type something first. Even a wild guess counts.';return}
+  const ok=check(q,v);if(ok){score+=10;const r=$('qs').getBoundingClientRect();burst(r.left+30,r.top,26)}
+  log.push({q:q.q,a:v,ok});phase='next';inp.disabled=true;$('sc').textContent=score;
+  $('fb').innerHTML=ok?'<span class="ok">Correct! +10</span>':'<span class="no">Nope.</span> No spoilers. Try again next round.';
+  $('qs').textContent=qi+1<deck.length?'Next':'See result';$('qs').focus({preventScroll:true})}
+function end(){
+  const n=log.filter(x=>x.ok).length,max=deck.length*10,T=troopFor(n);
+  qb.innerHTML=`<div class="mono mute">Final result</div><div class="bar"><i style="width:100%"></i></div><div class="tr">${T[0]}</div><div class="res gr">${T[1]}</div><div class="mute">${T[2]}</div>
+  <p style="margin-top:.8rem">${score} / ${max} points. ${Math.round(score/max*100)}%. ${n} of ${deck.length} correct.</p><button class="btn" id="pa" type="button">Play again</button>
+  <div style="margin-top:1.4rem">${log.map(x=>`<div class="rev"><span class="${x.ok?'ok':'no'}">${x.ok?'Correct':'Wrong'}</span> ${x.q}<br><span class="mute">You said: ${x.a.replace(/</g,'&lt;')}</span></div>`).join('')}</div>`;
+  $('pa').onclick=start;if(n>=6){const [x,y]=mid();burst(x,y,70)}}
+start();
+
+/* ============ craftle ============ */
+const WORDS=['ender','sword','blaze','spawn','torch','anvil','slime','ghast','chest','witch','lapis','golem','arrow','magma','steve'];
+let cw,rows,done;
+function wnew(){cw=WORDS[rnd(WORDS.length)];rows=0;done=false;$('wr').innerHTML='<span></span>'.repeat(30);$('wf').textContent='';$('wi').value='';$('wi').disabled=false;$('wg').textContent='Guess'}
+function wguess(){
+  if(done){wnew();return}
+  const g=$('wi').value.toLowerCase().trim();
+  if(!/^[a-z]{5}$/.test(g)){$('wf').textContent='Needs exactly five letters.';return}
+  const res=Array(5).fill('a'),left=cw.split('');
+  for(let i=0;i<5;i++)if(g[i]===cw[i]){res[i]='c';left[i]=null}
+  for(let i=0;i<5;i++)if(res[i]==='a'){const k=left.indexOf(g[i]);if(k>-1){res[i]='p';left[k]=null}}
+  for(let i=0;i<5;i++){const c=$('wr').children[rows*5+i];c.textContent=g[i];c.className=res[i];c.style.animationDelay=i*90+'ms'}
+  rows++;$('wi').value='';
+  if(g===cw){done=true;$('wf').innerHTML='<span class="ok">Crafted in '+rows+'!</span>';const [x,y]=mid();burst(x,y,50)}
+  else if(rows===6){done=true;$('wf').innerHTML='<span class="no">Out of tries.</span> It was '+cw.toUpperCase()+'.'}
+  else $('wf').textContent=(6-rows)+' tries left.';
+  if(done){$('wi').disabled=true;$('wg').textContent='New word'}}
+$('wg').onclick=wguess;$('wi').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();wguess()}};wnew();
+
+/* ============ music player (fixed, visual only) ============ */
+const DISCS=[['Oasis','#f5a623','#3b82f6'],['Green Day','#39d353','#111'],['Pink Floyd','#ff4fa3','#36e2ff'],['One Direction','#ff8a4f','#b88cff'],['Frank Ocean','#ffc933','#ff4f4f']];let di=0,cdClicks=0;
+function setDisc(){const d=DISCS[di];$('cdn').textContent=d[0];$('cd').style.setProperty('--d1',d[1]);$('cd').style.setProperty('--d2',d[2])}
+function play(on){const o=on===undefined?!$('cd').classList.contains('on'):on;$('cd').classList.toggle('on',o);$('eq').classList.toggle('on',o);$('cds').textContent=o?'now spinning':'paused';$('pp').innerHTML=o?'&#10074;&#10074;':'&#9654;'}
+$('cd').onclick=()=>{play();if(++cdClicks===7)found('cd7','Seven spins. The disc is dizzy.')};$('pp').onclick=()=>play();
+$('nx').onclick=()=>{di=(di+1)%DISCS.length;setDisc();play(true)};setDisc();
+
+/* ============ Y-level axis ============ */
+const ax=$('ax'),yv=$('yv');
+[320,256,192,128,64,0,-64].forEach(y=>{const p=(320-y)/384*100,t=document.createElement('i');t.style.top=p+'%';ax.appendChild(t);const l=document.createElement('span');l.className='t';l.textContent=y;l.style.cssText='position:absolute;right:13px;transform:translateY(-50%);top:'+p+'%';ax.appendChild(l)});
+function ylev(){const h=document.documentElement.scrollHeight-innerHeight,p=h>0?Math.min(1,Math.max(0,scrollY/h)):0;yv.style.top=(p*100)+'%';yv.textContent='Y: '+Math.round(320-p*384)}
+addEventListener('scroll',ylev,{passive:true});addEventListener('resize',ylev);ylev();
+
+/* ============ reveal + rotating hero text ============ */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const RT=['solves cubes','survives in Minecraft','upgrades a Town Hall','overthinks growing up','follows random rabbit holes'];let ri=0;
+setInterval(()=>{ri=(ri+1)%RT.length;const r=$('rt');r.animate([{opacity:1},{opacity:0,transform:'translateY(-6px)'}],{duration:200}).onfinish=()=>{r.textContent=RT[ri];r.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1}],{duration:250})}},2600);
+
+/* ============ arcade ============ */
+const LOOT=[['cobblestone',60],['coal',20],['iron',12],['gold',6],['diamond',2]],inv={};let hits=0;
+$('blk').onclick=e=>{hits++;$('crk').style.opacity=hits/5;
+  if(hits>=5){hits=0;$('crk').style.opacity=0;let r=rnd(100),k;for(const [n,w] of LOOT){if(r<w){k=n;break}r-=w}
+    inv[k]=(inv[k]||0)+1;$('sc2').textContent=Object.entries(inv).map(([a,b])=>b+' '+a).join(', ');
+    if(k==='diamond'){toast('DIAMONDS!');burst(e.clientX,e.clientY,40,['#36e2ff','#fff'])}}};
+let elx=0,bld=0;
+const elxUp=()=>{$('elx').textContent=fmt(elx);const th=Math.min(19,1+Math.floor(elx/150));$('elt').textContent='Town Hall '+th+(th===19?'. Maxed. Go outside.':'. Keep going.');if(th===19&&!elxUp.d){elxUp.d=1;found('th19','Town Hall 19 reached. Builders are on strike.')}};
+$('drp').onclick=()=>{elx++;elxUp()};
+$('bld').onclick=()=>{const c=25*(bld+1);if(elx<c){toast('Need '+c+' elixir. Builders aren\u2019t free.');return}elx-=c;bld++;$('bld').textContent='Hire builder ('+25*(bld+1)+')';elxUp()};
+setInterval(()=>{if(bld){elx+=bld;elxUp()}},1000);
+const MV=['U','D','L','R','F','B'];
+function scr(){let s=[],l=-1;while(s.length<20){const m=rnd(6);if(m===l||(l>=0&&Math.floor(m/2)===Math.floor(l/2)&&s.length&&0))continue;l=m;s.push(MV[m]+['','\'','2'][rnd(3)])}$('scr').textContent=s.join(' ')}
+let t0=0,ti=0;
+function tgo(){if(!t0){t0=performance.now();$('tgo').textContent='Stop';ti=setInterval(()=>$('tm').textContent=((performance.now()-t0)/1000).toFixed(2),30)}
+  else{clearInterval(ti);const s=(performance.now()-t0)/1000;t0=0;$('tm').textContent=s.toFixed(2);$('tgo').textContent='Start';scr();
+    $('tb').textContent=s<parseFloat(ME.cubePB)?'Faster than 23.86 s?! Impressive.':'The real PB to beat: '+ME.cubePB+' s.';if(s<parseFloat(ME.cubePB)){const [x,y]=mid();burst(x,y,60)}}}
+$('tgo').onclick=tgo;$('tsc').onclick=scr;scr();
+addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|BUTTON|TEXTAREA/.test(document.activeElement.tagName)&&innerHeight>0){const r=$('tm').getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){e.preventDefault();tgo()}}});
+
+/* ============ easter eggs ============ */
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)}
+const FOUND=new Set();
+function found(id,msg){toast(msg);FOUND.add(id);$('eg').textContent='eggs '+FOUND.size+'/'+TOTAL}
+const flip=()=>RM||document.body.animate([{transform:'rotate(0)'},{transform:'rotate(180deg)'},{transform:'rotate(180deg)'},{transform:'rotate(0)'}],{duration:4000,easing:'ease-in-out'});
+const flicker=()=>RM||document.body.animate([{opacity:1},{opacity:.05},{opacity:1},{opacity:.1},{opacity:1}],{duration:900});
+const boom=()=>{shake();const [x,y]=mid();burst(x,y,90,['#ff4f4f','#ff8a4f','#ffc933'])};
+const EGGS={
+ // How I Met Your Mother
+ barney:'Challenge accepted. Suit up.',himym:'Kids, this is the story of how I made a website.',legendary:'Legen... wait for it...',slapbet:'The slap bet is not over. Do not ask Marshall.',suitup:'Nothing suits me like a suit.',yellowumbrella:'A yellow umbrella. Some things take nine years.',
+ // Young Sheldon / TBBT
+ sheldon:'That is my spot.',bazinga:'Bazinga.',meemaw:'Meemaw says go to bed.',
+ // Breaking Bad
+ heisenberg:'You are goddamn right.',saul:'Better call Saul.',jesse:'Yeah, science!',
+ // Game of Thrones
+ winter:'Winter is coming. Eventually.',hodor:'Hodor.',valar:'Valar dohaeris.',dracarys:()=>{boom();return'Dracarys.'},
+ // Dark
+ dark:'The question is not where. It is when.',sicmundus:'Sic mundus creatus est.',
+ // Stranger Things
+ eleven:'Friends don\u2019t lie.',hawkins:'Mornings are for coffee and contemplation.',upsidedown:()=>{flip();return'Welcome to the Upside Down.'},demogorgon:'Something is in the walls.',
+ // Minecraft
+ creeper:()=>{setTimeout(boom,900);return'Ssssss...'},tnt:()=>{boom();return'Boom.'},herobrine:()=>{flicker();return'Herobrine removed. Nothing changed.'},notch:'Notch has left the chat.',steve:'Steve is not a cow.',nether:'Eight blocks here, one hundred and sixty there.',ender:'Do not look at the Enderman.',diamond:'Diamonds. Y: -59, obviously.',sb737:'Subscribed.',acookiegod:'Cookie acquired.',
+ // Clash of Clans
+ clash:'Your builders are idle.',goblin:'Gimme gold! Gimme more!',barbarian:'Raaaagh!',hogrider:'Hogger!',th19:'Town Hall 19. Respect.',
+ // Movies
+ standbyme:'Nobody makes friends like the ones from age twelve.',matrix:'Red pill or blue pill?',inception:'Is the top still spinning?',interstellar:'One hour here is seven years there.',
+ // Music, cricket, PUBG, school, cubing
+ oasis:'Oasis detected. Volume up.',pinkfloyd:'The dark side of the website.',greenday:'Green Day acknowledged.',onedirection:'Directioners, assemble.',frank:'Blonde detected.',kohli:'King Kohli. Chase master.',m416:'Chicken dinner secured.',ump45:'UMP gang.',maths:'Maths is the best subject. Not up for debate.',cube:'F2L is just vibes with algorithms.', jonas:'The end is the beginning.',martha:'Martha says hi from another timeline.',winden:'Welcome to Winden. Mind the cave.',apocalypse:'Everything is connected.',adam:'Adam sees the knot.',
+ iamthedanger:'I am the one who knocks.',pinkman:'Yo. Yeah, science.',pollos:'Los Pollos Hermanos. The chicken is fresh.',cook:'Let us cook.',chemistry:'Chemistry is the study of change.',
+ jonsnow:'You know nothing.',lannister:'A Lannister always pays his debts.',arya:'Not today.',tyrion:'That is what I do. I drink and I know things.',nightking:'The night is dark and full of terrors.',
+ vecna:'The clock is ticking.',dustin:'Dustin would have a theory for this.',mindflayer:'There is a shadow over this page.',eggo:'Eleven approves.',
+ ollskip:'OLL skip! (Please.)',pllskip:'PLL skip? In this economy?',lockup:'Lockup. And it was going so well.',popped:'POP. Sub-zero dignity.',dnf:'DNF. Did not flinch.',cfop:'CFOP: Cross, F2L, OLL, PLL, crying.',plus2:'+2. It stings.',cross:'White cross. Every single time.',sub20:'Sub-20 loading...',scramble:'Your scramble: skill issue.',
+ redstone:'Redstone: because doors were too easy.',villager:'Hrmmm.',sheep:'Baa. Jeb_ approves.',axolotl:'Axolotl acquired.',netherite:'Upgrade complete.',
+ pekka:'P.E.K.K.A. is playing butterfly.',wizard:'The wizard has entered the chat.',archer:'Pew pew.',golem:'Rock solid.',lavahound:'Balloons hate this one trick.',trophy:'Trophies are temporary. Aura is forever.',
+ gordie:'It is a long walk. That is the point.',titanic:'There was room on the door.',aura:'+10000 aura.',sigma:'Sigma grindset: loaded.'};
+const TOTAL=Object.keys(EGGS).length+10;$('eg').textContent='eggs 0/'+TOTAL;
+const maxLen=Math.max(...Object.keys(EGGS).map(k=>k.length));let buf='',kon=[];const KON='ArrowUp,ArrowUp,ArrowDown,ArrowDown,ArrowLeft,ArrowRight,ArrowLeft,ArrowRight,b,a';
+addEventListener('keydown',e=>{
+  if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+  kon.push(e.key);kon=kon.slice(-10);
+  if(kon.join()===KON){found('konami','Cheat activated. Colours scrambled.');document.documentElement.style.filter='hue-rotate('+(60+rnd(240))+'deg)';kon=[]}
+  if(e.key.length===1){buf=(buf+e.key.toLowerCase()).slice(-maxLen);for(const k in EGGS)if(buf.endsWith(k)){const m=val(EGGS[k]);found(k,m);buf='';break}}});
+const bq=['Suit up.','Be awesome instead.','Challenge accepted.','Legendary.'];let bi=0;
+const bt=()=>found('barney-click',bq[bi++%bq.length]);$('barney').onclick=bt;$('barney').onkeydown=e=>{if(e.key==='Enter')bt()};
+let yc=0;$('yv').parentNode.addEventListener('click',()=>{});
+$('bed').addEventListener('click',()=>found('bedrock','Unbreakable. You cannot dig any further.'));
+$('eg').onclick=()=>toast('Hint: type a show, game, band or character name.');
+console.log('%cHello, inspector. Try typing "creeper", "upsidedown" or "tnt" on the page.','color:#b6ff3c;font-size:14px');
+
+/* ===== creeper whack + psychic ===== */
+const cg=$('cg');for(let i=0;i<9;i++)cg.appendChild(document.createElement('button'));
+let cs=0,ct=0,cl=null,cr=0;const cells=[...cg.children];
+cells.forEach(c=>c.onclick=()=>{if(c.classList.contains('on')){cs++;c.classList.remove('on');c.textContent='';$('cs').textContent='Score: '+cs}});
+$('cgo').onclick=()=>{if(cr)return;cs=0;cr=20;$('cs').textContent='Score: 0';clearInterval(ct);ct=setInterval(()=>{cells.forEach(c=>{c.classList.remove('on');c.textContent=''});if(--cr<=0){clearInterval(ct);cr=0;$('cs').textContent='Time. Final score: '+cs+(cs>=12?'. Creeper menace.':'');if(cs>=12)boom();return}const c=cells[rnd(9)];c.classList.add('on');c.textContent='\u25a0 \u25a0\n \u25bc ';},700)};
+const PSY=['Challenge accepted.','Legen... wait for it.','Better call someone.','Winter is coming.','The upside down says no.','Ask again after a solve.','Signs point to a lockup.','It is written: be awesome.','Sic mundus creatus est.','Yes. Obviously. Next.','Not today.','Only if you hit bedrock.'];
+$('ask').onclick=()=>{const a=$('ans');a.textContent=PSY[rnd(PSY.length)];if(!RM)a.animate([{transform:'scale(.6) rotate(-6deg)',opacity:0},{transform:'none',opacity:1}],{duration:300})};
+
+/* ===== hidden dots ===== */
+const SPOT={pitch:'You found a dot. There are more.',gus:'Los Pollos Hermanos. Do not ask what is in the fryer.',walk:'It is a long walk. That is the point.',lockup:'Lockup in the middle of a solve. Pain.',eleven:'Friends do not lie. This dot is a friend.'};
+document.querySelectorAll('.sx').forEach(el=>el.onclick=e=>{e.stopPropagation();found('sx-'+el.dataset.e,SPOT[el.dataset.e])});
+
+/* ===== popups: cookie banner + random sticky notes ===== */
+function popup(html,cls,btns){const n=document.createElement('div');n.className='note '+cls;n.innerHTML=html;const x=document.createElement('button');x.textContent='\u00d7';x.setAttribute('aria-label','Close');x.onclick=()=>n.remove();n.appendChild(x);document.body.appendChild(n);return n}
+setTimeout(()=>{const n=popup('We use cookies. Chocolate chip, mostly.<div class="row"><button class="btn">Accept</button><button class="btn o">Accept (sadly)</button></div>','ck');n.querySelectorAll('.btn').forEach(b=>b.onclick=()=>{n.remove();found('cookie','Cookies accepted. Check the jar.')})},9000);
+const NOTES=['Psst. Try typing "upsidedown".','Reminder: the builder is not paid.','Some dots on this page are clickable.','This is a sticky note, not a virus.','Type "heisenberg". Trust me.','Have you hit bedrock yet? It is at the very bottom.','Cubers: this page is not a cube. Do not scramble it.'];
+let nn=0;(function nx(){setTimeout(()=>{if(nn<NOTES.length){document.querySelectorAll('.note:not(.ck)').forEach(x=>x.remove());popup(NOTES[nn++],'');nx()}},22000+rnd(20000))})();
+/* ===== depth messages ===== */
+const LV={64:'Sea level.',0:'Deepslate. Mind the lava.','-54':'Diamond level. Mine carefully.'},seen={};
+addEventListener('scroll',()=>{const y=parseInt(yv.textContent.slice(3));for(const k in LV)if(!seen[k]&&y<=+k){seen[k]=1;toast('Y '+k+': '+LV[k])}},{passive:true});
 </script>
 </body>
 </html>
