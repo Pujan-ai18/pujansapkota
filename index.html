@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Pujan Sapkota</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Portfolio of Pujan Sapkota, a Grade 12 science student at Nepal Mega College, Nepal.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Noto+Sans+Devanagari:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout: one calm column. Hero pairs the name with a 3x3 cube face you can scramble; every section below uses a label rail on the left and content on the right. */
+:root {
+  --bg: #F2F4F8;
+  --surface: #FFFFFF;
+  --fg: #10141C;
+  --muted: #566074;
+  --line: #D9DEE8;
+  --accent: #2457F5;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E3EAFE;
+
+  --c-r: #D9342B;
+  --c-o: #F08A24;
+  --c-y: #F4C20D;
+  --c-g: #1F9D55;
+  --c-b: #2457F5;
+  --c-w: #F4F5F7;
+  --plastic: #0C0F16;
+
+  --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C0F16;
+    --surface: #151A24;
+    --fg: #E7EBF3;
+    --muted: #9AA4B8;
+    --line: #262D3B;
+    --accent: #6C93FF;
+    --accent-ink: #0C0F16;
+    --accent-soft: #1C2745;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C0F16;
+  --surface: #151A24;
+  --fg: #E7EBF3;
+  --muted: #9AA4B8;
+  --line: #262D3B;
+  --accent: #6C93FF;
+  --accent-ink: #0C0F16;
+  --accent-soft: #1C2745;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  padding-block: 0.5rem 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 62rem; margin-inline: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* header */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding-block: 1rem; }
+.mark { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; text-decoration: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.nav a { font-family: var(--font-mono); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); text-decoration: none; padding-block: 0.25rem; }
+.nav a:hover { color: var(--fg); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; padding-block: 2.5rem 3.5rem; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin: 0 0 1rem; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.75rem, 9vw, 5rem); line-height: 0.98; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+.np { font-family: "Noto Sans Devanagari", var(--font-body); font-weight: 500; font-size: 1.25rem; color: var(--muted); margin: 0.75rem 0 0; }
+.lede { max-width: 34rem; margin: 1.5rem 0 0; color: var(--fg); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.55rem 1.25rem; border-radius: 999px; font: 600 0.9375rem var(--font-body); text-decoration: none; cursor: pointer; border: 1.5px solid var(--accent); background: var(--accent); color: var(--accent-ink); }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--accent); filter: none; }
+
+/* cube face */
+.cube-wrap { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.cube { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 8px; width: 100%; max-width: 300px; aspect-ratio: 1; background: var(--plastic); border-radius: 20px; }
+.tile { border-radius: 9px; transition: background-color 0.35s ease; }
+.tile[data-c="r"] { background: var(--c-r); }
+.tile[data-c="o"] { background: var(--c-o); }
+.tile[data-c="y"] { background: var(--c-y); }
+.tile[data-c="g"] { background: var(--c-g); }
+.tile[data-c="b"] { background: var(--c-b); }
+.tile[data-c="w"] { background: var(--c-w); }
+.cube-note { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+
+/* sections */
+.section { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 1rem 2rem; padding-block: 2.5rem; border-top: 1px solid var(--line); }
+.section > * { min-width: 0; }
+h2 { font-family: var(--font-mono); font-weight: 500; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 0.4rem 0 0; }
+.big { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.4rem, 3.4vw, 1.9rem); line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 1.5rem; max-width: 40rem; text-wrap: balance; }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem 1.5rem; margin: 0; padding: 1.25rem 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; max-width: 34rem; }
+.facts dt { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); padding-top: 0.2rem; }
+.facts dd { margin: 0; font-weight: 500; }
+
+/* cubing stats */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1rem; margin: 0 0 2rem; padding: 0; list-style: none; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem; min-width: 0; }
+.stat .k { display: block; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.stat .v { display: block; margin-top: 0.35rem; font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; line-height: 1.15; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.sub { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; margin: 0 0 0.25rem; }
+.small { color: var(--muted); font-size: 0.9375rem; margin: 0 0 1rem; }
+.bar { display: flex; gap: 4px; height: 16px; max-width: 34rem; }
+.bar span { flex-basis: 0; border-radius: 5px; }
+.legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.75rem 1.5rem; margin: 1rem 0 0; padding: 0; list-style: none; max-width: 34rem; }
+.legend li { display: flex; align-items: baseline; gap: 0.6rem; }
+.sw { width: 0.7rem; height: 0.7rem; border-radius: 3px; flex: none; }
+.legend .t { margin-left: auto; font-family: var(--font-mono); font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.next { margin: 2rem 0 0; padding: 1rem 1.25rem; background: var(--accent-soft); border-radius: 14px; max-width: 34rem; }
+.next strong { font-family: var(--font-display); }
+
+/* contact */
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.mail code { font-family: var(--font-mono); font-size: 0.9375rem; padding: 0.6rem 0.9rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow-wrap: anywhere; }
+
+footer { border-top: 1px solid var(--line); padding-top: 1.5rem; color: var(--muted); font-size: 0.9375rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 1.5rem 2.5rem; }
+  .section { grid-template-columns: minmax(0, 1fr); padding-block: 2rem; }
+  h2 { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tile { transition: none; }
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#top">Pujan Sapkota</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#cubing">Cubing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Grade 12 &middot; Science</p>
+        <h1>Pujan Sapkota</h1>
+        <p class="np" lang="ne">पुजन सापकोटा</p>
+        <p class="lede">I study science at Nepal Mega College in Nepal. I like solving problems, and when school lets me, I speedcube.</p>
+        <div class="actions">
+          <a class="btn" href="#about">About me</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="cube-wrap">
+        <div class="cube" id="cube" aria-hidden="true">
+          <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+          <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+          <div class="tile"></div><div class="tile"></div><div class="tile"></div>
+        </div>
+        <button class="btn ghost" id="shuffle" type="button">Scramble it</button>
+        <p class="cube-note">One face, a cross pattern</p>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <h2>About</h2>
+      <div>
+        <p class="big">I'm in Grade 12, studying science, and I like breaking hard problems into steps I can get faster at.</p>
+        <dl class="facts">
+          <dt>Studying</dt><dd>Grade 12, Science</dd>
+          <dt>College</dt><dd>Nepal Mega College</dd>
+          <dt>Country</dt><dd>Nepal</dd>
+          <dt>Free time</dt><dd>Speedcubing</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="cubing">
+      <h2>Cubing</h2>
+      <div>
+        <p class="big">I came back to the cube after a long break and I'm working on getting faster.</p>
+        <ul class="stats">
+          <li class="stat"><span class="k">Personal best</span><span class="v">28.74 s</span></li>
+          <li class="stat"><span class="k">Average</span><span class="v">~45 s</span></li>
+          <li class="stat"><span class="k">Method</span><span class="v">CFOP</span></li>
+          <li class="stat"><span class="k">Cube</span><span class="v">MoYu RS3 V5</span></li>
+        </ul>
+        <p class="sub">Where an average solve goes</p>
+        <p class="small">Roughly 45 seconds, split by stage.</p>
+        <div class="bar" role="img" aria-label="Cross about 5 seconds, F2L about 25 seconds, last layer about 15 seconds">
+          <span style="flex-grow:5; background:var(--c-g)"></span>
+          <span style="flex-grow:25; background:var(--c-b)"></span>
+          <span style="flex-grow:15; background:var(--c-o)"></span>
+        </div>
+        <ul class="legend">
+          <li><i class="sw" style="background:var(--c-g)"></i>Cross<span class="t">~5 s</span></li>
+          <li><i class="sw" style="background:var(--c-b)"></i>F2L<span class="t">~25 s</span></li>
+          <li><i class="sw" style="background:var(--c-o)"></i>Last layer<span class="t">~15 s</span></li>
+        </ul>
+        <p class="next"><strong>Next up:</strong> learning full PLL. Right now I use 2-look OLL and 2-look PLL.</p>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <h2>Contact</h2>
+      <div>
+        <p class="big">Want to talk puzzles, school, or anything else? Send me a message.</p>
+        <div class="mail">
+          <!-- EDIT: replace with your real email address -->
+          <code id="email">your-email@example.com</code>
+          <button class="btn ghost" id="copy" type="button">Copy</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Pujan Sapkota</span>
+    <span>Grade 12 Science &middot; Nepal Mega College, Nepal</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('#cube .tile'));
+  var btn = document.getElementById('shuffle');
+  var note = document.querySelector('.cube-note');
+  var colors = ['r', 'o', 'y', 'g', 'b', 'w'];
+  var cross = ['y', 'b', 'y', 'b', 'b', 'b', 'y', 'b', 'y'];
+  var scrambled = false;
+
+  function paint(pattern) {
+    tiles.forEach(function (t, i) {
+      t.style.transitionDelay = (i * 25) + 'ms';
+      t.setAttribute('data-c', pattern[i]);
+    });
+  }
+  function randomFace() {
+    return tiles.map(function () { return colors[Math.floor(Math.random() * colors.length)]; });
+  }
+
+  paint(cross);
+
+  btn.addEventListener('click', function () {
+    scrambled = !scrambled;
+    if (scrambled) {
+      paint(randomFace());
+      btn.textContent = 'Solve it';
+      note.textContent = 'Scrambled. Good luck';
+    } else {
+      paint(cross);
+      btn.textContent = 'Scramble it';
+      note.textContent = 'One face, a cross pattern';
+    }
+  });
+
+  var copy = document.getElementById('copy');
+  var email = document.getElementById('email');
+  copy.addEventListener('click', function () {
+    var done = function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy'; }, 1800); };
+    var fallback = function () {
+      try {
+        var r = document.createRange();
+        r.selectNodeContents(email);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        copy.textContent = 'Selected';
+      } catch (e) {}
+    };
+    try {
+      navigator.clipboard.writeText(email.textContent).then(done, fallback);
+    } catch (e) { fallback(); }
+  });
+})();
+</script>
+</html>
