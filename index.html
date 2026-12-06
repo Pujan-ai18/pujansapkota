@@ -1,295 +1,232 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
-<title>Pujan Sapkota 1818</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Portfolio of Pujan Sapkota, a Grade 12 science student at Nepal Mega College, Nepal.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Noto+Sans+Devanagari:wght@500&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171916">
+<title>Pujan — still becoming</title>
 <style>
-/* Layout: one calm column. Hero pairs the name with a 3x3 cube face you can scramble; every section below uses a label rail on the left and content on the right. */
-:root {
-  --bg: #F2F4F8;
-  --surface: #FFFFFF;
-  --fg: #10141C;
-  --muted: #566074;
-  --line: #D9DEE8;
-  --accent: #2457F5;
-  --accent-ink: #FFFFFF;
-  --accent-soft: #E3EAFE;
-
-  --c-r: #D9342B;
-  --c-o: #F08A24;
-  --c-y: #F4C20D;
-  --c-g: #1F9D55;
-  --c-b: #2457F5;
-  --c-w: #F4F5F7;
-  --plastic: #0C0F16;
-
-  --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{
+ --bg:#1b1d1a;--panel:#222520;--panel2:#292d26;--ink:#e9e8df;--muted:#a1a497;
+ --line:rgba(233,232,223,.15);--accent:#c4d68a;--accent2:#e0a982;--mono:'DM Mono',monospace;
+ --sans:'DM Sans',sans-serif;--display:'Space Grotesk',sans-serif;--serif:'Playfair Display',serif;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0C0F16;
-    --surface: #151A24;
-    --fg: #E7EBF3;
-    --muted: #9AA4B8;
-    --line: #262D3B;
-    --accent: #6C93FF;
-    --accent-ink: #0C0F16;
-    --accent-soft: #1C2745;
-    color-scheme: dark;
-  }
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+::selection{background:var(--accent);color:#171916}
+.wrap{width:min(1120px,calc(100% - 48px));margin:auto}
+.mono{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:11px;font:600 12px var(--display);letter-spacing:.12em;text-transform:uppercase}
+.logo-mark{width:25px;height:25px;border:1px solid var(--accent);display:grid;place-items:center;color:var(--accent);font:14px var(--serif);transform:rotate(-8deg)}
+nav{display:flex;align-items:center;gap:25px;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+nav a:hover,.text-link:hover{color:var(--accent)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);padding:8px 11px}
+.hero{padding:104px 0 82px;display:grid;grid-template-columns:1.3fr .7fr;gap:50px;align-items:end}
+.kicker{display:flex;align-items:center;gap:12px}.kicker:before{content:"";width:30px;height:1px;background:var(--accent)}
+h1{font:600 clamp(70px,11vw,142px)/.82 var(--display);letter-spacing:-.095em;margin:31px 0 25px}
+h1 span{display:block;color:var(--accent);font:italic 500 .86em var(--serif);letter-spacing:-.07em;margin-left:9vw}
+.hero-sub{font-size:17px;color:var(--muted);max-width:470px;line-height:1.8}
+.hero-sub strong{color:var(--ink);font-weight:600}
+.hero-side{border-left:1px solid var(--line);padding:10px 0 8px 27px;margin-bottom:8px}
+.hero-side .note{font:italic 23px/1.35 var(--serif);color:var(--ink);margin:18px 0}
+.hero-side .small{font-size:12px;color:var(--muted);max-width:250px}
+.scroll-cue{margin-top:35px;display:flex;gap:12px;align-items:center;color:var(--muted);font:9px var(--mono);text-transform:uppercase;letter-spacing:.12em}
+.scroll-cue i{width:35px;height:1px;background:var(--accent);display:inline-block}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:13px 0;background:#20231e}
+.marquee-track{display:flex;gap:28px;width:max-content;animation:slide 36s linear infinite;font:10px var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.marquee-track span:after{content:"✳";margin-left:28px;color:var(--accent)}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:94px 0;border-bottom:1px solid var(--line)}
+.section-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:36px}
+h2{font:600 clamp(32px,5vw,52px)/1 var(--display);letter-spacing:-.065em;margin:0}
+.section-no{font:10px var(--mono);color:var(--muted);letter-spacing:.1em}
+.intro-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
+.pullquote{font:italic 500 clamp(27px,3vw,39px)/1.25 var(--serif);letter-spacing:-.025em;color:var(--accent);margin:0}
+.pullquote small{display:block;font:10px var(--mono);color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:22px}
+.prose{font-size:15px;color:var(--muted);line-height:1.95;max-width:650px}
+.prose p{margin:0 0 17px}.prose strong{color:var(--ink);font-weight:600}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.principle{background:var(--bg);padding:25px;min-height:175px}
+.principle .num{font:10px var(--mono);color:var(--accent)}
+.principle h3{font:600 20px var(--display);letter-spacing:-.04em;margin:23px 0 7px}
+.principle p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
+.life-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:13px}
+.life-card{background:var(--panel);border:1px solid var(--line);padding:24px;min-height:210px;position:relative;overflow:hidden;transition:.25s}
+.life-card:hover{background:var(--panel2);transform:translateY(-4px);border-color:rgba(196,214,138,.5)}
+.life-card:nth-child(1){grid-column:span 5}.life-card:nth-child(2){grid-column:span 7}
+.life-card:nth-child(3){grid-column:span 7}.life-card:nth-child(4){grid-column:span 5}
+.life-card .glyph{position:absolute;right:20px;top:12px;font:70px var(--serif);color:rgba(196,214,138,.14)}
+.life-card .label{font:10px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.1em}
+.life-card h3{font:600 27px var(--display);letter-spacing:-.06em;margin:39px 0 8px}
+.life-card p{font-size:12px;color:var(--muted);max-width:380px;line-height:1.8;margin:0}
+.timeline{position:relative;margin-top:15px}
+.timeline:before{content:"";position:absolute;left:105px;top:10px;bottom:12px;width:1px;background:var(--line)}
+.era{display:grid;grid-template-columns:105px 1fr;gap:30px;padding:0 0 32px;position:relative}
+.era:before{content:"";position:absolute;left:101px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--bg)}
+.era-time{font:10px var(--mono);color:var(--muted);padding-top:3px;text-transform:uppercase}
+.era h3{font:600 19px var(--display);letter-spacing:-.04em;margin:0 0 6px}
+.era p{font-size:13px;color:var(--muted);line-height:1.8;margin:0;max-width:690px}
+.era-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.era-tags span{border:1px solid var(--line);border-radius:99px;padding:4px 9px;font:9px var(--mono);color:var(--muted)}
+.sound-layout{display:grid;grid-template-columns:1fr 1fr;gap:45px}
+.sound-intro{font:italic 500 29px/1.35 var(--serif);max-width:410px}
+.sound-intro em{color:var(--accent);font-style:italic}
+.artist-list{border-top:1px solid var(--line)}
+.artist{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.artist span:first-child{font:500 19px var(--display);letter-spacing:-.04em}
+.artist span:last-child{font:9px var(--mono);color:var(--muted);text-transform:uppercase}
+.media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.media-item{padding:21px;background:var(--panel);border:1px solid var(--line);min-height:160px}
+.media-item .type{font:9px var(--mono);color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
+.media-item h3{font:600 22px var(--display);letter-spacing:-.05em;margin:30px 0 5px}
+.media-item p{font-size:11px;color:var(--muted);margin:0;line-height:1.7}
+.closing{padding:100px 0 90px;text-align:center;border-bottom:0}
+.closing .bigline{font:italic 500 clamp(37px,7vw,78px)/1.08 var(--serif);letter-spacing:-.055em;max-width:850px;margin:25px auto}
+.closing .bigline span{color:var(--accent)}
+.closing p{color:var(--muted);font-size:12px}
+footer{border-top:1px solid var(--line);padding:23px 0 32px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.backtop{position:fixed;right:22px;bottom:20px;border:1px solid var(--line);background:var(--panel);padding:10px 13px;font:10px var(--mono);cursor:pointer;opacity:0;pointer-events:none;transition:.2s}
+.backtop.show{opacity:1;pointer-events:auto}.backtop:hover{border-color:var(--accent);color:var(--accent)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 34px)}header{height:66px}nav{display:none;position:absolute;top:65px;left:0;right:0;padding:18px;background:var(--panel);z-index:5;border-bottom:1px solid var(--line);justify-content:center;gap:18px}nav.open{display:flex}.menu-btn{display:block}
+ .hero{padding:75px 0 60px;grid-template-columns:1fr;gap:28px}.hero-side{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}.hero-side .note{max-width:450px}
+ section{padding:68px 0}.intro-grid,.sound-layout{grid-template-columns:1fr;gap:28px}.principles{grid-template-columns:1fr}.principle{min-height:0}.life-card:nth-child(n){grid-column:span 12;min-height:180px}.media-grid{grid-template-columns:1fr}.section-top{gap:15px}.timeline:before{left:77px}.era{grid-template-columns:77px 1fr;gap:20px}.era:before{left:73px}footer{flex-direction:column}
 }
-:root[data-theme="dark"] {
-  --bg: #0C0F16;
-  --surface: #151A24;
-  --fg: #E7EBF3;
-  --muted: #9AA4B8;
-  --line: #262D3B;
-  --accent: #6C93FF;
-  --accent-ink: #0C0F16;
-  --accent-soft: #1C2745;
-  color-scheme: dark;
-}
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  padding-block: 0.5rem 3rem;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  -webkit-font-smoothing: antialiased;
-}
-.wrap { max-width: 62rem; margin-inline: auto; }
-a { color: inherit; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-
-/* header */
-.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding-block: 1rem; }
-.mark { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; text-decoration: none; }
-.nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
-.nav a { font-family: var(--font-mono); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); text-decoration: none; padding-block: 0.25rem; }
-.nav a:hover { color: var(--fg); }
-
-/* hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; padding-block: 2.5rem 3.5rem; }
-.eyebrow { font-family: var(--font-mono); font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin: 0 0 1rem; }
-h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.75rem, 9vw, 5rem); line-height: 0.98; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
-.np { font-family: "Noto Sans Devanagari", var(--font-body); font-weight: 500; font-size: 1.25rem; color: var(--muted); margin: 0.75rem 0 0; }
-.lede { max-width: 34rem; margin: 1.5rem 0 0; color: var(--fg); }
-.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.55rem 1.25rem; border-radius: 999px; font: 600 0.9375rem var(--font-body); text-decoration: none; cursor: pointer; border: 1.5px solid var(--accent); background: var(--accent); color: var(--accent-ink); }
-.btn:hover { filter: brightness(1.08); }
-.btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
-.btn.ghost:hover { border-color: var(--accent); filter: none; }
-
-/* cube face */
-.cube-wrap { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
-.cube { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 8px; width: 100%; max-width: 300px; aspect-ratio: 1; background: var(--plastic); border-radius: 20px; }
-.tile { border-radius: 9px; transition: background-color 0.35s ease; }
-.tile[data-c="r"] { background: var(--c-r); }
-.tile[data-c="o"] { background: var(--c-o); }
-.tile[data-c="y"] { background: var(--c-y); }
-.tile[data-c="g"] { background: var(--c-g); }
-.tile[data-c="b"] { background: var(--c-b); }
-.tile[data-c="w"] { background: var(--c-w); }
-.cube-note { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
-
-/* sections */
-.section { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 1rem 2rem; padding-block: 2.5rem; border-top: 1px solid var(--line); }
-.section > * { min-width: 0; }
-h2 { font-family: var(--font-mono); font-weight: 500; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 0.4rem 0 0; }
-.big { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.4rem, 3.4vw, 1.9rem); line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 1.5rem; max-width: 40rem; text-wrap: balance; }
-.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem 1.5rem; margin: 0; padding: 1.25rem 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; max-width: 34rem; }
-.facts dt { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); padding-top: 0.2rem; }
-.facts dd { margin: 0; font-weight: 500; }
-
-/* cubing stats */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1rem; margin: 0 0 2rem; padding: 0; list-style: none; }
-.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem; min-width: 0; }
-.stat .k { display: block; font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
-.stat .v { display: block; margin-top: 0.35rem; font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; line-height: 1.15; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
-.sub { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; margin: 0 0 0.25rem; }
-.small { color: var(--muted); font-size: 0.9375rem; margin: 0 0 1rem; }
-.bar { display: flex; gap: 4px; height: 16px; max-width: 34rem; }
-.bar span { flex-basis: 0; border-radius: 5px; }
-.legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.75rem 1.5rem; margin: 1rem 0 0; padding: 0; list-style: none; max-width: 34rem; }
-.legend li { display: flex; align-items: baseline; gap: 0.6rem; }
-.sw { width: 0.7rem; height: 0.7rem; border-radius: 3px; flex: none; }
-.legend .t { margin-left: auto; font-family: var(--font-mono); font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--muted); }
-.next { margin: 2rem 0 0; padding: 1rem 1.25rem; background: var(--accent-soft); border-radius: 14px; max-width: 34rem; }
-.next strong { font-family: var(--font-display); }
-
-/* contact */
-.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
-.mail code { font-family: var(--font-mono); font-size: 0.9375rem; padding: 0.6rem 0.9rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow-wrap: anywhere; }
-
-footer { border-top: 1px solid var(--line); padding-top: 1.5rem; color: var(--muted); font-size: 0.9375rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; }
-
-@media (max-width: 760px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 1.5rem 2.5rem; }
-  .section { grid-template-columns: minmax(0, 1fr); padding-block: 2rem; }
-  h2 { margin-top: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .tile { transition: none; }
-}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
-
+</head>
+<body>
 <div class="wrap">
-  <header class="top">
-    <a class="mark" href="#top">Pujan Sapkota</a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#cubing">Cubing</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+<header>
+  <a class="logo" href="#top"><span class="logo-mark">P</span><span>Pujan / Personal archive</span></a>
+  <nav id="nav">
+    <a href="#about">About</a><a href="#ideas">Outlook</a><a href="#chapters">Chapters</a><a href="#culture">Culture</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">MENU +</button>
+</header>
 
-  <main id="top">
-    <section class="hero">
+<main id="top">
+  <div class="hero">
+    <div>
+      <div class="mono kicker">A work in progress · Kathmandu / Internet</div>
+      <h1>PUJAN<span>in progress.</span></h1>
+      <p class="hero-sub">Curious by default. A little philosophical by accident. Just trying things, collecting stories, and seeing where life goes. <strong>Glad you're here.</strong></p>
+      <div class="scroll-cue"><i></i> Keep scrolling. There's no test.</div>
+    </div>
+    <aside class="hero-side">
+      <div class="mono">A small introduction</div>
+      <p class="note">“I want to experience things, understand a little more, and not take the whole thing too seriously.”</p>
+      <p class="small">Student for now. Curious about pretty much everything. Currently somewhere between figuring it out and having a good time doing it.</p>
+    </aside>
+  </div>
+
+  <div class="marquee"><div class="marquee-track">
+    <span>Stay curious</span><span>Make memories</span><span>One more solve</span><span>No hard feelings</span><span>Take the side quest</span><span>Stay curious</span><span>Make memories</span><span>One more solve</span><span>No hard feelings</span><span>Take the side quest</span>
+  </div></div>
+
+  <section id="about" class="reveal">
+    <div class="section-top"><h2>So, who am I?</h2><span class="section-no">01 / THE SHORT VERSION</span></div>
+    <div class="intro-grid">
+      <blockquote class="pullquote">“Who are we to hate or judge someone for a life they never chose?”<small>A thought I keep close</small></blockquote>
+      <div class="prose">
+        <p>I'm Pujan. I'm in high school, and this phase of life is a mix of studying, trying new stuff, getting better at things, and occasionally wondering how time moves so fast.</p>
+        <p>I'm drawn to <strong>ideas, patterns, stories and people</strong>. I like understanding how things work, but I also like the parts of life that don't come with an explanation. One minute I might be thinking about philosophy; the next, I'm chasing a better cube solve or getting lost in a game.</p>
+        <p>I don't have a perfectly mapped-out identity or a five-year plan carved in stone. I'd rather stay open, make things, meet different versions of life, and build a future that feels like mine.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ideas" class="reveal">
+    <div class="section-top"><h2>How I see things</h2><span class="section-no">02 / A LOOSE PHILOSOPHY</span></div>
+    <div class="prose"><p>Not a rulebook. Just a few ideas I find myself coming back to.</p></div>
+    <div class="principles">
+      <article class="principle"><div class="num">01 — PERSPECTIVE</div><h3>Be slower to judge.</h3><p>Everyone is living a life shaped by circumstances we might never fully understand. A little empathy costs very little.</p></article>
+      <article class="principle"><div class="num">02 — IMPERMANENCE</div><h3>People and phases change.</h3><p>Growing up means learning that not everything stays. Some things still matter, even after they become memories.</p></article>
+      <article class="principle"><div class="num">03 — CURIOSITY</div><h3>Try the side quest.</h3><p>Life gets bigger when you explore beyond the obvious route. Learn something weird. Make something. Say yes sometimes.</p></article>
+    </div>
+    <div style="margin-top:28px;padding:25px 28px;background:var(--accent);color:#1b1d1a;display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap">
+      <div><div class="mono" style="color:#454b36">THE OFFICIAL MOOD</div><div style="font:italic 500 clamp(24px,4vw,38px) var(--serif);margin-top:7px">“When I get sad, I stop being sad and be awesome instead.”</div></div>
+      <div style="font:10px var(--mono);text-transform:uppercase">— Barney Stinson<br>HIMYM energy, honestly</div>
+    </div>
+  </section>
+
+  <section id="chapters" class="reveal">
+    <div class="section-top"><h2>Life, in side quests</h2><span class="section-no">03 / THE NOSTALGIA FILE</span></div>
+    <div class="prose"><p>Some interests are more than interests. They're little time capsules. Different games, screens, songs and routines have quietly become part of growing up.</p></div>
+    <div class="life-grid" style="margin-top:30px">
+      <article class="life-card"><span class="label">The blocky universe</span><span class="glyph">▧</span><h3>Minecraft</h3><p>Building worlds, wandering around, making up your own goals. A reminder that sometimes the best thing is having a place that's yours.</p></article>
+      <article class="life-card"><span class="label">The long-running war</span><span class="glyph">⚔</span><h3>Clash of Clans</h3><p>Upgrades, strategies, clan life and wars. The kind of game that turns into a whole era, not just an app on a phone.</p></article>
+      <article class="life-card"><span class="label">One more attempt</span><span class="glyph">✳</span><h3>Speedcubing</h3><p>A scrambled cube, a familiar set of moves, and the tiny thrill of a new personal best. Proof that progress can hide inside repetition.</p></article>
+      <article class="life-card"><span class="label">The early internet</span><span class="glyph">↗</span><h3>YouTube, UBG & beyond</h3><p>Random videos, browser games, rabbit holes and the internet's endless “what's this?” energy. A big part of the digital growing-up years.</p></article>
+    </div>
+    <div class="timeline" style="margin-top:52px">
+      <div class="era"><div class="era-time">Back then</div><div><h3>Little worlds, big afternoons</h3><p>Minecraft, browser games, YouTube, cricket and games that made ordinary days feel like events. The details blur a little; the feeling sticks around.</p><div class="era-tags"><span>Minecraft</span><span>UBG</span><span>Cricket</span><span>YouTube</span></div></div></div>
+      <div class="era"><div class="era-time">Growing up</div><div><h3>Stories start meaning more</h3><p>TV shows, music, friendships, changes, and the slow realisation that people and phases don't always stay the same. Some endings arrive quietly; some memories become more valuable with time.</p><div class="era-tags"><span>HIMYM</span><span>Dark</span><span>Music</span><span>Memories</span></div></div></div>
+      <div class="era"><div class="era-time">Right now</div><div><h3>Still collecting firsts</h3><p>High school, speedcubing, new interests, thinking about what's next, and trying things just to see what happens. No final form unlocked yet.</p><div class="era-tags"><span>Learning</span><span>Exploring</span><span>Next chapter</span></div></div></div>
+    </div>
+  </section>
+
+  <section id="culture" class="reveal">
+    <div class="section-top"><h2>Things that stay on repeat</h2><span class="section-no">04 / CULTURE & COMFORTS</span></div>
+    <div class="sound-layout">
       <div>
-        <p class="eyebrow">Grade 12 &middot; Science</p>
-        <h1>Pujan Sapkota</h1>
-        <p class="np" lang="ne">पुजन सापकोटा</p>
-        <p class="lede">I study science at Nepal Mega College in Nepal. I like solving problems, and when school lets me, I speedcube.</p>
-        <div class="actions">
-          <a class="btn" href="#about">About me</a>
-          <a class="btn ghost" href="#contact">Get in touch</a>
-        </div>
+        <div class="mono">The soundtrack</div>
+        <p class="sound-intro">Some songs don't just sound good. They become attached to <em>specific versions of you.</em></p>
+        <p class="prose" style="font-size:12px">A very incomplete list of artists that have found a permanent place in the rotation.</p>
       </div>
-      <div class="cube-wrap">
-        <div class="cube" id="cube" aria-hidden="true">
-          <div class="tile"></div><div class="tile"></div><div class="tile"></div>
-          <div class="tile"></div><div class="tile"></div><div class="tile"></div>
-          <div class="tile"></div><div class="tile"></div><div class="tile"></div>
-        </div>
-        <button class="btn ghost" id="shuffle" type="button">Scramble it</button>
-        <p class="cube-note">One face, a cross pattern</p>
+      <div class="artist-list">
+        <div class="artist"><span>Radiohead</span><span>For the atmosphere</span></div>
+        <div class="artist"><span>Frank Ocean</span><span>For the feeling</span></div>
+        <div class="artist"><span>Oasis</span><span>For the singalongs</span></div>
+        <div class="artist"><span>Green Day</span><span>For the memories</span></div>
+        <div class="artist"><span>Pink Floyd</span><span>For the long thoughts</span></div>
       </div>
-    </section>
+    </div>
+    <div style="height:1px;background:var(--line);margin:55px 0 35px"></div>
+    <div class="mono" style="margin-bottom:18px">The stories I keep around</div>
+    <div class="media-grid">
+      <article class="media-item"><div class="type">Film</div><h3>Stand by Me</h3><p>Friendship, childhood, and the strange ache of looking back.</p></article>
+      <article class="media-item"><div class="type">Series</div><h3>How I Met Your Mother</h3><p>Laughs, running jokes, life lessons, and the people who make a time in your life what it is.</p></article>
+      <article class="media-item"><div class="type">Series</div><h3>Dark</h3><p>Mystery, time, connections and the joy of having your brain tied in knots.</p></article>
+      <article class="media-item"><div class="type">Reading</div><h3>Franz Kafka</h3><p>Strange corners of the human experience, alienation and questions that linger.</p></article>
+      <article class="media-item"><div class="type">Novel</div><h3>Crime and Punishment</h3><p>Psychology, morality, guilt and the complicated machinery of being human.</p></article>
+      <article class="media-item"><div class="type">Always in rotation</div><h3>Cricket & games</h3><p>Different kinds of competition, shared moments, and the fun of getting invested.</p></article>
+    </div>
+  </section>
 
-    <section class="section" id="about">
-      <h2>About</h2>
-      <div>
-        <p class="big">I'm in Grade 12, studying science, and I like breaking hard problems into steps I can get faster at.</p>
-        <dl class="facts">
-          <dt>Studying</dt><dd>Grade 12, Science</dd>
-          <dt>College</dt><dd>Nepal Mega College</dd>
-          <dt>Country</dt><dd>Nepal</dd>
-          <dt>Free time</dt><dd>Speedcubing</dd>
-        </dl>
+  <section class="reveal" style="border-bottom:0;padding-bottom:20px">
+    <div class="section-top"><h2>What's next?</h2><span class="section-no">05 / THE UNWRITTEN PART</span></div>
+    <div class="intro-grid">
+      <p class="pullquote">Become independent. Make something meaningful. Keep a little room for the unexpected.</p>
+      <div class="prose">
+        <p>I don't need my future to look impressive from the outside. I want it to feel like something I chose: creative, meaningful, and full of room to grow.</p>
+        <p>There will probably be detours, plot twists, questionable decisions and a few more hobbies. That's fine. The point is to keep moving, stay curious, and enjoy the chapters while they're happening.</p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section" id="cubing">
-      <h2>Cubing</h2>
-      <div>
-        <p class="big">I came back to the cube after a long break and I'm working on getting faster.</p>
-        <ul class="stats">
-          <li class="stat"><span class="k">Personal best</span><span class="v">28.74 s</span></li>
-          <li class="stat"><span class="k">Average</span><span class="v">~45 s</span></li>
-          <li class="stat"><span class="k">Method</span><span class="v">CFOP</span></li>
-          <li class="stat"><span class="k">Cube</span><span class="v">MoYu RS3 V5</span></li>
-        </ul>
-        <p class="sub">Where an average solve goes</p>
-        <p class="small">Roughly 45 seconds, split by stage.</p>
-        <div class="bar" role="img" aria-label="Cross about 5 seconds, F2L about 25 seconds, last layer about 15 seconds">
-          <span style="flex-grow:5; background:var(--c-g)"></span>
-          <span style="flex-grow:25; background:var(--c-b)"></span>
-          <span style="flex-grow:15; background:var(--c-o)"></span>
-        </div>
-        <ul class="legend">
-          <li><i class="sw" style="background:var(--c-g)"></i>Cross<span class="t">~5 s</span></li>
-          <li><i class="sw" style="background:var(--c-b)"></i>F2L<span class="t">~25 s</span></li>
-          <li><i class="sw" style="background:var(--c-o)"></i>Last layer<span class="t">~15 s</span></li>
-        </ul>
-        <p class="next"><strong>Next up:</strong> learning full PLL. Right now I use 2-look OLL and 2-look PLL.</p>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <h2>Contact</h2>
-      <div>
-        <p class="big">Want to talk puzzles, school, or anything else? Send me a message.</p>
-        <div class="mail">
-          <!-- EDIT: replace with your real email address -->
-          <code id="email">your-email@example.com</code>
-          <button class="btn ghost" id="copy" type="button">Copy</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <span>&copy; 2026 Pujan Sapkota</span>
-    <span>Grade 12 Science &middot; Nepal Mega College, Nepal</span>
-  </footer>
+  <div class="closing reveal">
+    <div class="mono">End of page. Not the story.</div>
+    <div class="bigline">Take it easy.<br><span>Make it count.</span></div>
+    <p>Thanks for spending a little time in my corner of the internet.</p>
+  </div>
+</main>
+<footer><span>PUJAN — PERSONAL ARCHIVE</span><span>Made with curiosity, not a content strategy.</span><span>© <span id="year"></span></span></footer>
 </div>
-
+<button class="backtop" id="backtop">↑ TOP</button>
 <script>
-(function () {
-  var tiles = Array.prototype.slice.call(document.querySelectorAll('#cube .tile'));
-  var btn = document.getElementById('shuffle');
-  var note = document.querySelector('.cube-note');
-  var colors = ['r', 'o', 'y', 'g', 'b', 'w'];
-  var cross = ['y', 'b', 'y', 'b', 'b', 'b', 'y', 'b', 'y'];
-  var scrambled = false;
-
-  function paint(pattern) {
-    tiles.forEach(function (t, i) {
-      t.style.transitionDelay = (i * 25) + 'ms';
-      t.setAttribute('data-c', pattern[i]);
-    });
-  }
-  function randomFace() {
-    return tiles.map(function () { return colors[Math.floor(Math.random() * colors.length)]; });
-  }
-
-  paint(cross);
-
-  btn.addEventListener('click', function () {
-    scrambled = !scrambled;
-    if (scrambled) {
-      paint(randomFace());
-      btn.textContent = 'Solve it';
-      note.textContent = 'Scrambled. Good luck';
-    } else {
-      paint(cross);
-      btn.textContent = 'Scramble it';
-      note.textContent = 'One face, a cross pattern';
-    }
-  });
-
-  var copy = document.getElementById('copy');
-  var email = document.getElementById('email');
-  copy.addEventListener('click', function () {
-    var done = function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy'; }, 1800); };
-    var fallback = function () {
-      try {
-        var r = document.createRange();
-        r.selectNodeContents(email);
-        var s = window.getSelection();
-        s.removeAllRanges();
-        s.addRange(r);
-        copy.textContent = 'Selected';
-      } catch (e) {}
-    };
-    try {
-      navigator.clipboard.writeText(email.textContent).then(done, fallback);
-    } catch (e) { fallback(); }
-  });
-})();
+const nav=document.getElementById('nav');
+document.getElementById('menuBtn').addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+const topBtn=document.getElementById('backtop');
+window.addEventListener('scroll',()=>topBtn.classList.toggle('show',window.scrollY>500));
+topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 </script>
+</body>
 </html>
